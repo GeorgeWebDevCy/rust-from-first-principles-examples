@@ -1,0 +1,12 @@
+error[E0597]: `excerpt` does not live long enough
+  --> tests/ui/method_borrows_self.rs:35:13
+   |
+32 |     let word = match find_line(&poem, "gulls") {
+   |         ---- borrow later stored here
+33 |         Some(excerpt) => {
+   |              ------- binding `excerpt` declared here
+34 |             println!("line {}: {}", excerpt.line, excerpt.text);
+35 |             excerpt.first_word()
+   |             ^^^^^^^ borrowed value does not live long enough
+36 |         }
+   |         - `excerpt` dropped here while still borrowed

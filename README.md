@@ -109,6 +109,17 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch06/lab-start` | Lab 6 starting point: Lumen with sixteen unnecessary copies | `cargo run -p lumen-cloned -- ch02/sample.txt` |
 | `ch06/lab` | Lab 6 solution: the same Lumen, borrowing instead | `cargo run -p lumen-borrowed -- ch02/sample.txt ch02/second.txt` |
 
+## Chapter 7: Lifetimes
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch07/longest` | Lifetime annotations on functions; elision; relationships between inputs | `cargo run -p ch07-longest` |
+| `ch07/excerpt` | A struct that holds a reference, and a method returning `&'a str` | `cargo run -p ch07-excerpt` |
+| `ch07/statics` | `'static`, string literals, `const` and `static` | `cargo run -p ch07-statics` |
+| `ch07/compile-fail` | E0106, E0597, E0716, E0515 and the cases from the exercises | `cargo test -p ch07-compile-fail` |
+| `ch07/exercises` | Exercise solutions | `cargo test -p ch07-exercises` |
+| `ch07/lab` | Lab 7: Lumen's zero-copy tokenizer | `cargo run -p lumen-tokens -- ch02/sample.txt keeper` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

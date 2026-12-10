@@ -1,0 +1,8 @@
+error[E0515]: cannot return value referencing local variable `text`
+  --> tests/ui/ex05_load.rs:15:5
+   |
+15 |     parse_settings(&text)
+   |     ^^^^^^^^^^^^^^^-----^
+   |     |              |
+   |     |              `text` is borrowed here
+   |     returns a value referencing data owned by the current function

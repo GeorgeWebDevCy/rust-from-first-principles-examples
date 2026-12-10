@@ -1,0 +1,11 @@
+error[E0597]: `b` does not live long enough
+  --> tests/ui/does_not_live_long_enough.rs:10:30
+   |
+ 9 |         let b = String::from("fog");
+   |             - binding `b` declared here
+10 |         result = longest(&a, &b);
+   |                              ^^ borrowed value does not live long enough
+11 |     }
+   |     - `b` dropped here while still borrowed
+12 |     println!("{result}");
+   |                ------ borrow later used here

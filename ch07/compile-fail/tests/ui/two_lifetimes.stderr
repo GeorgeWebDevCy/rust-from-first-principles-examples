@@ -1,0 +1,11 @@
+error[E0106]: missing lifetime specifier
+ --> tests/ui/two_lifetimes.rs:5:58
+  |
+5 | pub fn find<'a>(tokens: &[Token<'a>], word: &str) -> Vec<&Token<'a>> {
+  |                         ------------        ----         ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature does not say whether it is borrowed from one of `tokens`'s 2 lifetimes or `word`
+help: consider using the `'a` lifetime
+  |
+5 | pub fn find<'a>(tokens: &[Token<'a>], word: &str) -> Vec<&'a Token<'a>> {
+  |                                                           ++

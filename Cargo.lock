@@ -206,6 +206,29 @@ name = "ch06-shared"
 version = "0.1.0"
 
 [[package]]
+name = "ch07-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch07-excerpt"
+version = "0.1.0"
+
+[[package]]
+name = "ch07-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch07-longest"
+version = "0.1.0"
+
+[[package]]
+name = "ch07-statics"
+version = "0.1.0"
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -344,6 +367,10 @@ version = "0.1.0"
 dependencies = [
  "clap",
 ]
+
+[[package]]
+name = "lumen-tokens"
+version = "0.1.0"
 
 [[package]]
 name = "memchr"

@@ -1,0 +1,11 @@
+error[E0597]: `poem` does not live long enough
+  --> tests/ui/struct_outlives.rs:9:35
+   |
+ 8 |         let poem = String::from("The fog comes in.");
+   |             ---- binding `poem` declared here
+ 9 |         excerpt = Excerpt { text: &poem };
+   |                                   ^^^^^ borrowed value does not live long enough
+10 |     }
+   |     - `poem` dropped here while still borrowed
+11 |     println!("{}", excerpt.text);
+   |                    ------------ borrow later used here
