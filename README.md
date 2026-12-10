@@ -45,6 +45,18 @@ The compile-fail tests use [trybuild](https://crates.io/crates/trybuild). If a n
 compiler words an error differently, the test fails on purpose. The book's text is
 checked against these files.
 
+## Chapter 2: A Tour of Rust
+
+Lumen's first version, built in three stages. Run them from the repository root.
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch02/count` | Reading a file, counting words, unit tests | `cargo run -p lumen-count -- ch02/sample.txt` |
+| `ch02/freq` | `HashMap` word frequencies, iterators, `Result` and `?` | `cargo run -p lumen-freq -- ch02/sample.txt` |
+| `ch02/lumen` | Command-line options with the `clap` crate | `cargo run -p lumen -- ch02/sample.txt --top 3` |
+| `ch02/exercises` | Exercise solutions | `cargo test -p ch02-exercises` |
+| `ch02/lab` | Lab 2: several files with combined counts | `cargo run -p lumen-lab -- ch02/sample.txt ch02/second.txt` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["ch01/hello", "ch01/greet", "ch01/scores", "ch01/fixes", "ch01/exercises", "ch01/compile-fail"]
+members = ["ch01/hello", "ch01/greet", "ch01/scores", "ch01/fixes", "ch01/exercises", "ch01/compile-fail", "ch02/count", "ch02/freq", "ch02/lumen", "ch02/exercises", "ch02/lab"]
 # A deliberately untidy program that clippy is expected to complain about.
 exclude = ["ch01/lint-demo"]
 
