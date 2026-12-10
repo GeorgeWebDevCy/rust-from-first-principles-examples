@@ -1,0 +1,21 @@
+error[E0382]: borrow of moved value: `name`
+ --> tests/ui/moved_into_function.rs:8:16
+  |
+6 |     let name = String::from("Ada");
+  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait
+7 |     shout(name);
+  |           ---- value moved here
+8 |     println!("{name}");
+  |                ^^^^ value borrowed here after move
+  |
+note: consider changing this parameter type in function `shout` to borrow instead if owning the value isn't necessary
+ --> tests/ui/moved_into_function.rs:1:16
+  |
+1 | fn shout(text: String) {
+  |    -----       ^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value if the performance cost is acceptable
+  |
+7 |     shout(name.clone());
+  |               ++++++++

@@ -1,0 +1,14 @@
+error[E0382]: borrow of moved value: `s`
+ --> tests/workbook/q09.rs:4:19
+  |
+2 |     let s = String::from("item");
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+3 |     let v = vec![s];
+  |                  - value moved here
+4 |     println!("{} {s}", v.len());
+  |                   ^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let v = vec![s.clone()];
+  |                   ++++++++

@@ -85,6 +85,18 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch04/exercises` | Exercise solutions | `cargo test -p ch04-exercises` |
 | `ch04/lab` | Lab 4: the `calc` calculator | `cargo run -p calc -- "1 + 2 * 3"` |
 
+## Chapter 5: Ownership and Moves
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch05/moves` | Moves in assignment, calls and returns; `clone` | `cargo run -p ch05-moves` |
+| `ch05/copy` | `Copy` types and `derive(Clone, Copy)` | `cargo run -p ch05-copy` |
+| `ch05/drop` | When values are dropped, made visible with `Drop` | `cargo run -p ch05-drop` |
+| `ch05/collections` | Partial moves, `pop`, `remove`, `mem::replace`, consuming loops | `cargo run -p ch05-collections` |
+| `ch05/compile-fail` | Use after move, moves in loops, moving out of an index, `Copy` with a `String` field | `cargo test -p ch05-compile-fail` |
+| `ch05/exercises` | Exercise solutions, including the drop-order quiz | `cargo run -p ch05-exercises --bin drop_quiz` |
+| `ch05/lab` | Lab 5: the ownership workbook, checked with trybuild | `cargo test -p ch05-workbook` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

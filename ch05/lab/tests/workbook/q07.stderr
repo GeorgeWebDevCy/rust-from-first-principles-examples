@@ -1,0 +1,14 @@
+error[E0382]: borrow of moved value: `a`
+ --> tests/workbook/q07.rs:4:23
+  |
+2 |     let a = [String::from("x"), String::from("y")];
+  |         - move occurs because `a` has type `[String; 2]`, which does not implement the `Copy` trait
+3 |     let b = a;
+  |             - value moved here
+4 |     println!("{} {}", a.len(), b.len());
+  |                       ^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let b = a.clone();
+  |              ++++++++

@@ -1,0 +1,14 @@
+error[E0382]: borrow of moved value: `title`
+ --> tests/ui/ex02a.rs:4:31
+  |
+2 |     let title = String::from("Lumen");
+  |         ----- move occurs because `title` has type `String`, which does not implement the `Copy` trait
+3 |     let heading = title;
+  |                   ----- value moved here
+4 |     let banner = format!("== {title} ==");
+  |                               ^^^^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let heading = title.clone();
+  |                        ++++++++

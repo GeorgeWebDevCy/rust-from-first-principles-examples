@@ -1,0 +1,16 @@
+error[E0382]: borrow of moved value: `s`
+ --> tests/workbook/q05.rs:7:16
+  |
+2 |     let s = String::from("maybe");
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+...
+5 |         let _kept = s;
+  |                     - value moved here
+6 |     }
+7 |     println!("{s}");
+  |                ^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+5 |         let _kept = s.clone();
+  |                      ++++++++

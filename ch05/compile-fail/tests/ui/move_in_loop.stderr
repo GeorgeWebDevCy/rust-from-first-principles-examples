@@ -1,0 +1,21 @@
+error[E0382]: use of moved value: `line`
+ --> tests/ui/move_in_loop.rs:8:18
+  |
+6 |     let line = String::from("ahoy");
+  |         ---- move occurs because `line` has type `String`, which does not implement the `Copy` trait
+7 |     for _ in 0..2 {
+  |     ------------- inside of this loop
+8 |         announce(line);
+  |                  ^^^^ value moved here, in previous iteration of loop
+  |
+note: consider changing this parameter type in function `announce` to borrow instead if owning the value isn't necessary
+ --> tests/ui/move_in_loop.rs:1:19
+  |
+1 | fn announce(text: String) {
+  |    --------       ^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value if the performance cost is acceptable
+  |
+8 |         announce(line.clone());
+  |                      ++++++++

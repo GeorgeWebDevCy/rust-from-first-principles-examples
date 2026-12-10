@@ -1,0 +1,21 @@
+error[E0382]: borrow of moved value: `text`
+ --> tests/ui/ex02b.rs:8:33
+  |
+6 |     let text = String::from("the keeper counts the ships");
+  |         ---- move occurs because `text` has type `String`, which does not implement the `Copy` trait
+7 |     let words = word_count(text);
+  |                            ---- value moved here
+8 |     println!("{words} words in {text:?}");
+  |                                 ^^^^ value borrowed here after move
+  |
+note: consider changing this parameter type in function `word_count` to borrow instead if owning the value isn't necessary
+ --> tests/ui/ex02b.rs:1:21
+  |
+1 | fn word_count(text: String) -> usize {
+  |    ----------       ^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value if the performance cost is acceptable
+  |
+7 |     let words = word_count(text.clone());
+  |                                ++++++++

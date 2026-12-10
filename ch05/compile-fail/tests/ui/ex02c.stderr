@@ -1,0 +1,17 @@
+error[E0382]: borrow of moved value: `names`
+ --> tests/ui/ex02c.rs:6:26
+  |
+2 |     let names = vec![String::from("Ada"), String::from("Grace")];
+  |         ----- move occurs because `names` has type `Vec<String>`, which does not implement the `Copy` trait
+3 |     for name in names {
+  |                 ----- `names` moved due to this implicit call to `.into_iter()`
+...
+6 |     println!("{} names", names.len());
+  |                          ^^^^^ value borrowed here after move
+  |
+note: `into_iter` takes ownership of the receiver `self`, which moves `names`
+ --> $RUST/core/src/iter/traits/collect.rs
+help: consider iterating over a slice of the `Vec<String>`'s content to avoid moving into the `for` loop
+  |
+3 |     for name in &names {
+  |                 +
