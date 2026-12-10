@@ -1,0 +1,13 @@
+error[E0072]: recursive type `Query` has infinite size
+ --> tests/ui/recursive_without_box.rs:1:1
+  |
+1 | enum Query {
+  | ^^^^^^^^^^
+2 |     Term(String),
+3 |     Not(Query),
+  |         ----- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
+  |
+3 |     Not(Box<Query>),
+  |         ++++     +

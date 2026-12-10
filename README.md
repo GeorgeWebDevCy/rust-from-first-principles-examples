@@ -132,6 +132,19 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch08/exercises` | Exercise solutions | `cargo test -p ch08-exercises` |
 | `ch08/lab` | Lab 8: Lumen's `Document` and inverted `Index` | `cargo run -p lumen-index -- the ch02/sample.txt ch02/second.txt` |
 
+## Chapter 9: Enums and Pattern Matching
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch09/shapes` | Enums with and without data, methods, explicit discriminants, size | `cargo run -p ch09-shapes` |
+| `ch09/options` | `Option`, its methods and `?` | `cargo run -p ch09-options` |
+| `ch09/control` | `while let`, `let else`, `if let` and `matches!` | `cargo run -p ch09-control` |
+| `ch09/patterns` | Destructuring, ranges, guards, slice patterns and binding modes | `cargo run -p ch09-patterns` |
+| `ch09/states` | A state machine that makes invalid states unrepresentable | `cargo run -p ch09-states` |
+| `ch09/compile-fail` | Non-exhaustive matches, refutable `let`, diverging `else`, moves in patterns, recursive types | `cargo test -p ch09-compile-fail` |
+| `ch09/exercises` | Exercise solutions | `cargo test -p ch09-exercises` |
+| `ch09/lab` | Lab 9: a query language (`AND`, `OR`, `NOT`, parentheses) for Lumen | `cd ch09/lab && cargo run -- "fog NOT keeper" data/sample.txt data/second.txt data/storm.txt` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

@@ -256,6 +256,37 @@ name = "ch08-visibility"
 version = "0.1.0"
 
 [[package]]
+name = "ch09-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch09-control"
+version = "0.1.0"
+
+[[package]]
+name = "ch09-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch09-options"
+version = "0.1.0"
+
+[[package]]
+name = "ch09-patterns"
+version = "0.1.0"
+
+[[package]]
+name = "ch09-shapes"
+version = "0.1.0"
+
+[[package]]
+name = "ch09-states"
+version = "0.1.0"
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -400,6 +431,13 @@ name = "lumen-lab"
 version = "0.1.0"
 dependencies = [
  "clap",
+]
+
+[[package]]
+name = "lumen-query"
+version = "0.1.0"
+dependencies = [
+ "lumen-index",
 ]
 
 [[package]]

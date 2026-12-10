@@ -1,0 +1,16 @@
+error[E0408]: variable `code` is not bound in all patterns
+ --> tests/ui/inconsistent_binding.rs:4:20
+  |
+4 |         Ok(code) | Err(_) => println!("{code}"),
+  |            ----    ^^^^^^ pattern doesn't bind `code`
+  |            |
+  |            variable not in all patterns
+
+error[E0381]: used binding `code` is possibly-uninitialized
+ --> tests/ui/inconsistent_binding.rs:4:41
+  |
+4 |         Ok(code) | Err(_) => println!("{code}"),
+  |            ----                         ^^^^ `code` used here but it is possibly-uninitialized
+  |            |
+  |            binding initialized here in some conditions
+  |            binding declared here but left uninitialized

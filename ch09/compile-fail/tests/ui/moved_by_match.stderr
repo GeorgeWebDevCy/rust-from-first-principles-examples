@@ -1,0 +1,14 @@
+error[E0382]: use of moved value
+  --> tests/ui/moved_by_match.rs:12:27
+   |
+ 9 |         Message::Write(text) => println!("{text}"),
+   |                        ---- value moved here
+...
+12 |     if let Message::Write(again) = message {
+   |                           ^^^^^ value used here after move
+   |
+   = note: move occurs because value has type `String`, which does not implement the `Copy` trait
+help: borrow this binding in the pattern to avoid moving the value
+   |
+ 9 |         Message::Write(ref text) => println!("{text}"),
+   |                        +++

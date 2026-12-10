@@ -1,0 +1,12 @@
+error[E0369]: cannot add `{integer}` to `Option<usize>`
+ --> tests/ui/option_is_not_a_number.rs:4:25
+  |
+4 |     let next = position + 1;
+  |                -------- ^ - {integer}
+  |                |
+  |                Option<usize>
+  |
+note: `Option<usize>` does not implement `Add<{integer}>`
+ --> $RUST/core/src/option.rs
+  |
+  = note: `Option<usize>` is defined in another crate

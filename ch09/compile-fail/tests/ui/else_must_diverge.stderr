@@ -1,0 +1,13 @@
+error[E0308]: `else` clause of `let...else` does not diverge
+ --> tests/ui/else_must_diverge.rs:2:44
+  |
+2 |       let Some(c) = text.chars().next() else {
+  |  ____________________________________________^
+3 | |         println!("empty text");
+4 | |     };
+  | |_____^ expected `!`, found `()`
+  |
+  = note:   expected type `!`
+          found unit type `()`
+  = help: try adding a diverging expression, such as `return` or `panic!(..)`
+  = help: ...or use `match` instead of `let...else`
