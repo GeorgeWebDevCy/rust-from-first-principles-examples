@@ -1,0 +1,19 @@
+error: unused `Map` that must be used
+  --> tests/ui/lazy_map_unused.rs:8:5
+   |
+ 8 | /     ids.iter().map(|id| {
+ 9 | |         log.push(*id);
+10 | |         id * 2
+11 | |     });
+   | |______^
+   |
+   = note: iterators are lazy and do nothing unless consumed
+note: the lint level is defined here
+  --> tests/ui/lazy_map_unused.rs:3:9
+   |
+ 3 | #![deny(unused_must_use)]
+   |         ^^^^^^^^^^^^^^^
+help: use `let _ = ...` to ignore the resulting value
+   |
+ 8 |     let _ = ids.iter().map(|id| {
+   |     +++++++

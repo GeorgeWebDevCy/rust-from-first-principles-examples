@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `queue` as mutable because it is also borrowed as immutable
+ --> tests/ui/changing_while_iterating.rs:6:13
+  |
+4 |     for item in &queue {
+  |                 ------
+  |                 |
+  |                 immutable borrow occurs here
+  |                 immutable borrow later used here
+5 |         if *item == 2 {
+6 |             queue.push(4);
+  |             ^^^^^^^^^^^^^ mutable borrow occurs here

@@ -1,0 +1,17 @@
+error[E0597]: `words` does not live long enough
+ --> tests/ui/iterator_of_local.rs:4:5
+  |
+2 | fn long_words(text: &str) -> impl Iterator<Item = &str> {
+  |                     - let's call the lifetime of this reference `'1`
+3 |     let words: Vec<&str> = text.split_whitespace().collect();
+  |         ----- binding `words` declared here
+4 |     words.iter().filter(|w| w.len() > 3).copied()
+  |     ^^^^^----------------------------------------
+  |     |
+  |     borrowed value does not live long enough
+  |     argument requires that `words` is borrowed for `'1`
+5 | }
+  | - `words` dropped here while still borrowed
+  |
+note: requirement that the value outlives `'1` introduced here
+ --> $RUST/core/src/iter/traits/iterator.rs

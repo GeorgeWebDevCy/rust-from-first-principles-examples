@@ -243,6 +243,21 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 
 `ch16/lab` is a separate workspace, like `ch11/lab`.
 
+## Chapter 17: Iterators
+
+| Folder | What it shows | Run it |
+|---|---|---|
+| `ch17/basics` | `next`, what a `for` loop does, `iter`/`iter_mut`/`into_iter`, laziness, endless ranges | `cargo run -p ch17-basics` |
+| `ch17/adapters` | `map`, `filter`, `enumerate`, `skip`, `take`, `zip`, `chain`, `rev`, `filter_map`, `flat_map`, `take_while`, `skip_while`, `step_by`, `windows`, `peekable` | `cargo run -p ch17-adapters` |
+| `ch17/consumers` | `sum`, `count`, `max`, `fold`, `any`, `all`, `find`, `position`, `max_by_key`, `collect` into several types and into `Result`, `partition`, `unzip` | `cargo run -p ch17-consumers` |
+| `ch17/custom` | Implementing `Iterator`, `IntoIterator` and `FromIterator`; `iter::from_fn` and `iter::successors` | `cargo run -p ch17-custom` |
+| `ch17/benchmarks` | Loops against iterator chains | `cargo bench -p ch17-benchmarks` |
+| `ch17/compile-fail` | `collect` without a type, an unused lazy `map`, changing a vector while iterating, using it after `into_iter`, an iterator over a local, references collected as values | `cargo test -p ch17-compile-fail` |
+| `ch17/exercises` | Exercise solutions | `cargo test -p ch17-exercises` |
+| `ch17/lab` | Lab 17: Lumen 0.8.0 rewritten with iterator pipelines, a lazy tokenizer, and a tokenizer benchmark against the old loops | `cd ch17/lab && cargo bench -p lumen-core --bench search` |
+
+`ch17/lab` is a separate workspace, like `ch11/lab`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

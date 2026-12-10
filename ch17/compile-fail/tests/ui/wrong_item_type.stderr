@@ -1,0 +1,20 @@
+error[E0277]: a value of type `Vec<i32>` cannot be built from an iterator over elements of type `&i32`
+ --> tests/ui/wrong_item_type.rs:5:42
+  |
+5 |     let copies: Vec<i32> = scores.iter().collect();
+  |                                          ^^^^^^^ value of type `Vec<i32>` cannot be built from `std::iter::Iterator<Item=&i32>`
+  |
+help: the trait `FromIterator<&i32>` is not implemented for `Vec<i32>`
+      but trait `FromIterator<i32>` is implemented for it
+ --> $RUST/alloc/src/vec/mod.rs
+  = help: for that trait implementation, expected `i32`, found `&i32`
+note: the method call chain might not have had the expected associated types
+ --> tests/ui/wrong_item_type.rs:5:35
+  |
+3 |     let scores = vec![3, 18, 7];
+  |                  -------------- this expression has type `Vec<i32>`
+4 |     let doubled: Vec<i32> = scores.iter().map(|s| s * 2).collect();
+5 |     let copies: Vec<i32> = scores.iter().collect();
+  |                                   ^^^^^^ `Iterator::Item` is `&i32` here
+note: required by a bound in `collect`
+ --> $RUST/core/src/iter/traits/iterator.rs
