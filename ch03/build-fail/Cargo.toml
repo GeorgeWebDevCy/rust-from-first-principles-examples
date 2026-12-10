@@ -1,0 +1,10 @@
+# Not part of the workspace: `cargo check` accepts this program, but `cargo build` rejects it.
+[package]
+name = "build-fail"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]

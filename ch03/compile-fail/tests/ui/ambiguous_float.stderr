@@ -1,0 +1,5 @@
+error[E0689]: can't call method `abs` on ambiguous numeric type `{float}`
+ --> tests/ui/ambiguous_float.rs:3:32
+  |
+3 |     println!("{}", (sum - 0.3).abs() < 1e-9);
+  |                                ^^^

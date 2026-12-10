@@ -57,6 +57,22 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch02/exercises` | Exercise solutions | `cargo test -p ch02-exercises` |
 | `ch02/lab` | Lab 2: several files with combined counts | `cargo run -p lumen-lab -- ch02/sample.txt ch02/second.txt` |
 
+## Chapter 3: Values, Types and Memory
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch03/integers` | Integer types, literals, division, checked/wrapping/saturating arithmetic | `cargo run -p ch03-integers` |
+| `ch03/overflow` | Overflow panics in debug builds and wraps in release builds | `cargo run -p ch03-overflow -- 250` (try `--release`) |
+| `ch03/floats` | `f32`/`f64`, rounding, infinity, NaN, sorting with `total_cmp` | `cargo run -p ch03-floats` |
+| `ch03/chars` | `bool`, `char` and UTF-8 | `cargo run -p ch03-chars` |
+| `ch03/conversions` | `as`, `From`/`Into`, `TryFrom`, parsing | `cargo run -p ch03-conversions` |
+| `ch03/compound` | Tuples, arrays and slices | `cargo run -p ch03-compound` |
+| `ch03/index` | `get` versus indexing out of bounds | `cargo run -p ch03-index -- 7` |
+| `ch03/layout` | Sizes of types in memory (64-bit platforms) | `cargo run -p ch03-layout` |
+| `ch03/compile-fail` | Type errors the compiler rejects (trybuild), and a constant index that only `cargo build` rejects (`ch03/build-fail`) | `cargo test -p ch03-compile-fail` |
+| `ch03/exercises` | Exercise solutions | `cargo test -p ch03-exercises` |
+| `ch03/lab` | Lab 3: the `inspect` byte viewer | `cargo run -p inspect -- 300` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

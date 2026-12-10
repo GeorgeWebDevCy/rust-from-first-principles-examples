@@ -1,0 +1,30 @@
+error[E0308]: mismatched types
+ --> tests/ui/mixed_arithmetic.rs:4:23
+  |
+4 |     let sum = items + total;
+  |                       ^^^^^ expected `i32`, found `i64`
+
+error[E0277]: cannot add `i64` to `i32`
+ --> tests/ui/mixed_arithmetic.rs:4:21
+  |
+4 |     let sum = items + total;
+  |                     ^ no implementation for `i32 + i64`
+  |
+  = help: the trait `Add<i64>` is not implemented for `i32`
+help: the following other types implement trait `Add<Rhs>`
+ --> $RUST/core/src/ops/arith.rs
+  |
+  = note: `i32` implements `Add`
+ ::: $RUST/core/src/ops/arith.rs
+  |
+  = note: in this macro invocation
+ --> $RUST/core/src/internal_macros.rs
+  |
+  = note: `&i32` implements `Add<i32>`
+ ::: $RUST/core/src/internal_macros.rs
+  |
+  = note: `i32` implements `Add<&i32>`
+ ::: $RUST/core/src/internal_macros.rs
+  |
+  = note: `&i32` implements `Add`
+  = note: this error originates in the macro `add_impl` (in Nightly builds, run with -Z macro-backtrace for more info)
