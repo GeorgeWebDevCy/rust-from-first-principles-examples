@@ -1,0 +1,19 @@
+# Lumen as its own workspace: a vector library, the core library and a command-line crate.
+[workspace]
+resolver = "3"
+members = ["lumen-vector", "lumen-core", "lumen-cli"]
+
+[workspace.package]
+version = "0.7.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+lumen-core = { path = "lumen-core" }
+lumen-vector = { path = "lumen-vector" }
+clap = { version = "4.6", features = ["derive"] }
+thiserror = "2"
+proptest = "1.12"
+criterion = "0.8"

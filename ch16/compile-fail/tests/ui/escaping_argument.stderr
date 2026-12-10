@@ -1,0 +1,10 @@
+error[E0521]: borrowed data escapes outside of closure
+  --> tests/ui/escaping_argument.rs:13:13
+   |
+10 |     let mut longest = "";
+   |         ----------- `longest` declared here, outside of the closure body
+11 |     for_each_word("fog over the harbour", |word| {
+   |                                            ---- `word` is a reference that is only valid in the closure body
+12 |         if word.len() > longest.len() {
+13 |             longest = word;
+   |             ^^^^^^^^^^^^^^ `word` escapes the closure body here

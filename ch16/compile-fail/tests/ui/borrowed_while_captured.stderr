@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `count` as immutable because it is also borrowed as mutable
+ --> tests/ui/borrowed_while_captured.rs:6:16
+  |
+5 |     let mut tick = || count += 1;
+  |                    -- ----- first borrow occurs due to use of `count` in closure
+  |                    |
+  |                    mutable borrow occurs here
+6 |     println!("{count}");
+  |                ^^^^^ immutable borrow occurs here
+7 |     tick();
+  |     ---- mutable borrow later used here

@@ -595,6 +595,33 @@ name = "ch15-operators"
 version = "0.1.0"
 
 [[package]]
+name = "ch16-callbacks"
+version = "0.1.0"
+
+[[package]]
+name = "ch16-capture"
+version = "0.1.0"
+
+[[package]]
+name = "ch16-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch16-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch16-library"
+version = "0.1.0"
+
+[[package]]
+name = "ch16-traits"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

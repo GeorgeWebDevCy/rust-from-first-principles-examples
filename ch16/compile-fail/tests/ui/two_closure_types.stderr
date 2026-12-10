@@ -1,0 +1,13 @@
+error[E0308]: `if` and `else` have incompatible types
+ --> tests/ui/two_closure_types.rs:5:58
+  |
+5 |     let f = if pick_first { move |x: i32| x + n } else { move |x: i32| x * n };
+  |                             -------------------          ^^^^^^^^^^^^^^^^^^^ expected closure, found a different closure
+  |                             |
+  |                             the expected closure
+  |                             expected because of this
+  |
+  = note: expected closure `{closure@$DIR/tests/ui/two_closure_types.rs:5:29: 5:42}`
+             found closure `{closure@$DIR/tests/ui/two_closure_types.rs:5:58: 5:71}`
+  = note: no two closures, even if identical, have the same type
+  = help: consider boxing your closure and/or using it as a trait object

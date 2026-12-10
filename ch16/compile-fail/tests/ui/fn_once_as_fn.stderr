@@ -1,0 +1,17 @@
+error[E0507]: cannot move out of `name`, a captured variable in an `Fn` closure
+ --> tests/ui/fn_once_as_fn.rs:8:39
+  |
+7 |     let name = String::from("lumen");
+  |         ----   --------------------- move occurs because `name` has type `String`, which does not implement the `Copy` trait
+  |         |
+  |         captured outer variable
+8 |     println!("{}", call_twice(move || name));
+  |                               ------- ^^^^ `name` is moved here
+  |                               |
+  |                               captured by this `Fn` closure
+  |
+help: `Fn` and `FnMut` closures require captured values to be able to be consumed multiple times, but `FnOnce` closures may consume them only once
+ --> tests/ui/fn_once_as_fn.rs:2:18
+  |
+2 | fn call_twice<F: Fn() -> String>(f: F) -> String {
+  |                  ^^^^^^^^^^^^^^

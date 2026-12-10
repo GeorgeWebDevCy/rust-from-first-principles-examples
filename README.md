@@ -229,6 +229,20 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 
 `ch15/lab` is a separate workspace, like `ch11/lab`.
 
+## Chapter 16: Closures
+
+| Folder | What it shows | Run it |
+|---|---|---|
+| `ch16/capture` | Closure syntax; capturing by reference, by mutable reference and by value; `move`; disjoint fields; closure sizes | `cargo run -p ch16-capture` |
+| `ch16/traits` | `Fn`, `FnMut` and `FnOnce` bounds, function pointers, boxed closures, returning closures | `cargo run -p ch16-traits` |
+| `ch16/library` | Closures in the standard library: `unwrap_or_else`, `map`, `map_err`, `sort_by_key`, `retain`, `or_insert_with`, patterns | `cargo run -p ch16-library` |
+| `ch16/callbacks` | Stored closures: borrowing callbacks with `Box<dyn FnMut + 'a>`, and a cache with a generic closure field | `cargo run -p ch16-callbacks` |
+| `ch16/compile-fail` | A capture borrowed twice, an `FnOnce` called twice, mutating in an `Fn`, a consuming closure passed as `Fn`, a missing `move`, two closure types, a reference escaping a closure | `cargo test -p ch16-compile-fail` |
+| `ch16/exercises` | Exercise solutions | `cargo test -p ch16-exercises` |
+| `ch16/lab` | Lab 16: Lumen 0.7.0 with a ranking pipeline of closures: `--min-words`, `--max-words`, `--in`, `--boost-title`, `--top` | `cd ch16/lab && cargo run -- "gulls OR fog" --boost-title 4 data/sample.txt data/second.txt data/storm.txt` |
+
+`ch16/lab` is a separate workspace, like `ch11/lab`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

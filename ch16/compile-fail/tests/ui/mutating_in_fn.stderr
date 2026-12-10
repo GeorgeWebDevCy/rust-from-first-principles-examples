@@ -1,0 +1,13 @@
+error[E0594]: cannot assign to `count`, as it is a captured variable in a `Fn` closure
+ --> tests/ui/mutating_in_fn.rs:9:19
+  |
+2 | fn call_twice<F: Fn()>(f: F) {
+  |                           - change this to accept `FnMut` instead of `Fn`
+...
+8 |     let mut count = 0;
+  |         --------- `count` declared here, outside the closure
+9 |     call_twice(|| count += 1);
+  |     ---------- -- ^^^^^^^^^^ cannot assign
+  |     |          |
+  |     |          in this closure
+  |     expects `Fn` instead of `FnMut`
