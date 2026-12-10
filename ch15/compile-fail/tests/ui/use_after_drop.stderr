@@ -1,0 +1,14 @@
+error[E0382]: borrow of moved value: `name`
+ --> tests/ui/use_after_drop.rs:5:16
+  |
+3 |     let name = String::from("lumen");
+  |         ---- move occurs because `name` has type `String`, which does not implement the `Copy` trait
+4 |     drop(name);
+  |          ---- value moved here
+5 |     println!("{name}");
+  |                ^^^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+4 |     drop(name.clone());
+  |              ++++++++

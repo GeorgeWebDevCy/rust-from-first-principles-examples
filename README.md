@@ -214,6 +214,21 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 
 `ch14/lab` is a separate workspace, like `ch11/lab`.
 
+## Chapter 15: The Standard Traits
+
+| Folder | What it shows | Run it |
+|---|---|---|
+| `ch15/formatting` | `Display` honouring width, alignment and precision; a hand-written `Debug` that hides a password; derived `{:?}` and `{:#?}` | `cargo run -p ch15-formatting` |
+| `ch15/operators` | `Add`, `Sub`, `Neg`, `Mul` with a different right-hand side, `AddAssign`, and `Index`/`IndexMut` on a grid | `cargo run -p ch15-operators` |
+| `ch15/comparison` | `PartialEq`/`Eq`, `Hash` that agrees with a case-insensitive `Eq`, derived and hand-written `Ord`, NaN and `total_cmp` | `cargo run -p ch15-comparison` |
+| `ch15/conversions` | `From`/`Into`, `TryFrom`/`TryInto`, `FromStr`, `Default`, `AsRef` and `Borrow` | `cargo run -p ch15-conversions` |
+| `ch15/deref-drop` | A sorted wrapper with `Deref` but no `DerefMut`; drop order, `drop`, and a guard | `cargo run -p ch15-deref-drop` |
+| `ch15/compile-fail` | `Eq` on a float field, `Ord` without `PartialOrd`, an unwrapped `TryFrom`, using a dropped value, calling `drop` directly, `Copy` with `Drop` | `cargo test -p ch15-compile-fail` |
+| `ch15/exercises` | Exercise solutions | `cargo test -p ch15-exercises` |
+| `ch15/lab` | Lab 15: Lumen 0.6.0 with the `lumen-vector` crate and `--like FILE`, ranking matches by cosine similarity | `cd ch15/lab && cargo run -- "harbour OR keeper" --like data/storm.txt data/sample.txt data/second.txt data/storm.txt` |
+
+`ch15/lab` is a separate workspace, like `ch11/lab`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

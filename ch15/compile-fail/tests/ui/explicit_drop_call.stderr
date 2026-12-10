@@ -1,0 +1,11 @@
+error[E0040]: explicit use of destructor method
+  --> tests/ui/explicit_drop_call.rs:12:7
+   |
+12 |     n.drop();
+   |       ^^^^ explicit destructor calls not allowed
+   |
+help: consider using `drop` function
+   |
+12 -     n.drop();
+12 +     drop(n);
+   |

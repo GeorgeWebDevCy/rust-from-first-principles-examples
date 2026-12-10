@@ -1,0 +1,14 @@
+error[E0308]: mismatched types
+  --> tests/ui/try_from_ignored.rs:17:22
+   |
+17 |     let p: Percent = Percent::try_from(42);
+   |            -------   ^^^^^^^^^^^^^^^^^^^^^ expected `Percent`, found `Result<Percent, String>`
+   |            |
+   |            expected due to this
+   |
+   = note: expected struct `Percent`
+                found enum `Result<Percent, String>`
+help: consider using `Result::expect` to unwrap the `Result<Percent, String>` value, panicking if the value is a `Result::Err`
+   |
+17 |     let p: Percent = Percent::try_from(42).expect("REASON");
+   |                                           +++++++++++++++++

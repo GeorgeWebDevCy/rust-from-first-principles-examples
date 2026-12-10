@@ -1,0 +1,13 @@
+error[E0184]: the trait `Copy` cannot be implemented for this type; the type has a destructor
+ --> tests/ui/copy_and_drop.rs:3:8
+  |
+2 | #[derive(Clone, Copy)]
+  |                 ---- in this derive macro expansion
+3 | struct Handle(u32);
+  |        ^^^^^^ `Copy` not allowed on types with destructors
+  |
+note: destructor declared here
+ --> tests/ui/copy_and_drop.rs:6:5
+  |
+6 |     fn drop(&mut self) {
+  |     ^^^^^^^^^^^^^^^^^^

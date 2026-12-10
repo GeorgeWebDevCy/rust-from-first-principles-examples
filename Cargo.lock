@@ -564,6 +564,37 @@ name = "ch14-objects"
 version = "0.1.0"
 
 [[package]]
+name = "ch15-comparison"
+version = "0.1.0"
+
+[[package]]
+name = "ch15-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch15-conversions"
+version = "0.1.0"
+
+[[package]]
+name = "ch15-deref-drop"
+version = "0.1.0"
+
+[[package]]
+name = "ch15-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch15-formatting"
+version = "0.1.0"
+
+[[package]]
+name = "ch15-operators"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
