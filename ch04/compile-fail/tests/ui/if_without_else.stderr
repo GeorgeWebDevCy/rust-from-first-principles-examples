@@ -1,0 +1,11 @@
+error[E0317]: `if` may be missing an `else` clause
+ --> tests/ui/if_without_else.rs:3:17
+  |
+3 |     let label = if size > 3 { "big" };
+  |                 ^^^^^^^^^^^^^^-----^^
+  |                 |             |
+  |                 |             found here
+  |                 expected `&str`, found `()`
+  |
+  = note: `if` expressions without `else` evaluate to `()`
+  = help: consider adding an `else` block that evaluates to the expected type

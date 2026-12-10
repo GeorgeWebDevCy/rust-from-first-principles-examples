@@ -73,6 +73,18 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch03/exercises` | Exercise solutions | `cargo test -p ch03-exercises` |
 | `ch03/lab` | Lab 3: the `inspect` byte viewer | `cargo run -p inspect -- 300` |
 
+## Chapter 4: Expressions, Control Flow and Functions
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch04/expressions` | Blocks and `if` as expressions, shadowing, scopes | `cargo run -p ch04-expressions` |
+| `ch04/loops` | `loop` with a value, `while`, `for` over ranges, `continue`, labels | `cargo run -p ch04-loops` |
+| `ch04/matching` | `match` with literals, ranges, tuples, bindings and guards | `cargo run -p ch04-matching` |
+| `ch04/functions` | Parameters, early returns and the never type `!` | `cargo run -p ch04-functions -- x` |
+| `ch04/compile-fail` | Errors for missing `else`, mismatched branches, a stray semicolon, non-exhaustive `match` and more | `cargo test -p ch04-compile-fail` |
+| `ch04/exercises` | Exercise solutions | `cargo test -p ch04-exercises` |
+| `ch04/lab` | Lab 4: the `calc` calculator | `cargo run -p calc -- "1 + 2 * 3"` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

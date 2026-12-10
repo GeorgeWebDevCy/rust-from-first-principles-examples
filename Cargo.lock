@@ -53,6 +53,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "calc"
+version = "0.1.0"
+
+[[package]]
 name = "ch01-compile-fail"
 version = "0.1.0"
 dependencies = [
@@ -115,6 +119,33 @@ version = "0.1.0"
 
 [[package]]
 name = "ch03-overflow"
+version = "0.1.0"
+
+[[package]]
+name = "ch04-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch04-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch04-expressions"
+version = "0.1.0"
+
+[[package]]
+name = "ch04-functions"
+version = "0.1.0"
+
+[[package]]
+name = "ch04-loops"
+version = "0.1.0"
+
+[[package]]
+name = "ch04-matching"
 version = "0.1.0"
 
 [[package]]

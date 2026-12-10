@@ -1,0 +1,7 @@
+error[E0308]: `if` and `else` have incompatible types
+ --> tests/ui/if_types.rs:3:40
+  |
+3 |     let status = if ready { 1 } else { "not yet" };
+  |                             -          ^^^^^^^^^ expected integer, found `&str`
+  |                             |
+  |                             expected because of this
