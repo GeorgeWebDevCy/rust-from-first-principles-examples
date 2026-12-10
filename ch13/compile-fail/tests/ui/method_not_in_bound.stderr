@@ -1,0 +1,26 @@
+error[E0308]: mismatched types
+ --> tests/ui/method_not_in_bound.rs:6:5
+  |
+5 | fn twice<S: Shape>(shape: &S) -> S {
+  |          -                       - expected `S` because of return type
+  |          |
+  |          expected this type parameter
+6 |     shape.clone()
+  |     ^^^^^^^^^^^^^ expected type parameter `S`, found `&S`
+  |
+  = note: expected type parameter `S`
+                  found reference `&S`
+note: `S` does not implement `Clone`, so `&S` was cloned instead
+ --> tests/ui/method_not_in_bound.rs:6:5
+  |
+6 |     shape.clone()
+  |     ^^^^^
+help: consider using an impl return type
+  |
+5 - fn twice<S: Shape>(shape: &S) -> S {
+5 + fn twice<S: Shape>(shape: &S) -> impl Shape {
+  |
+help: consider further restricting type parameter `S` with trait `Clone`
+  |
+5 | fn twice<S: Shape + Clone>(shape: &S) -> S {
+  |                   +++++++

@@ -507,6 +507,33 @@ name = "ch12-unit"
 version = "0.1.0"
 
 [[package]]
+name = "ch13-associated"
+version = "0.1.0"
+
+[[package]]
+name = "ch13-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch13-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch13-generics"
+version = "0.1.0"
+
+[[package]]
+name = "ch13-orphan"
+version = "0.1.0"
+
+[[package]]
+name = "ch13-traits"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

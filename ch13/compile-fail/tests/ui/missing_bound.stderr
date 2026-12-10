@@ -1,0 +1,12 @@
+error[E0369]: binary operation `>` cannot be applied to type `&T`
+ --> tests/ui/missing_bound.rs:4:17
+  |
+4 |         if item > best {
+  |            ---- ^ ---- &T
+  |            |
+  |            &T
+  |
+help: consider restricting type parameter `T` with trait `PartialOrd`
+  |
+1 | fn largest<T: std::cmp::PartialOrd>(items: &[T]) -> Option<&T> {
+  |             ++++++++++++++++++++++

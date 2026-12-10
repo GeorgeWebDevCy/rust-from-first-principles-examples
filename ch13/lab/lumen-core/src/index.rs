@@ -1,0 +1,228 @@
+//! Documents and the inverted index.
+use std::collections::HashMap;
+
+use crate::score::{Scorer, TermStats};
+use crate::tokens::{Tokenizer, Words};
+
+/// Identifies a document within one index.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct DocId(pub usize);
+
+/// A document owned by the index.
+#[derive(Debug)]
+pub struct Document {
+    id: DocId,
+    path: String,
+    text: String,
+    words: usize,
+}
+
+impl Document {
+    pub fn id(&self) -> DocId {
+        self.id
+    }
+
+    pub fn path(&self) -> &str {
+        &self.path
+    }
+
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+
+    pub fn word_count(&self) -> usize {
+        self.words
+    }
+
+    /// The first non-blank line, trimmed: a reasonable title for a plain-text file.
+    pub fn title(&self) -> &str {
+        for line in self.text.lines() {
+            let line = line.trim();
+            if !line.is_empty() {
+                return line;
+            }
+        }
+        ""
+    }
+}
+
+/// One entry in the index: a document containing a term, and how often.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Posting {
+    document: DocId,
+    count: usize,
+}
+
+/// An inverted index: for each term, the documents that contain it. The tokenizer
+/// `T` decides what the terms are; by default, lower-case words.
+#[derive(Debug, Default)]
+pub struct Index<T = Words> {
+    tokenizer: T,
+    documents: Vec<Document>,
+    postings: HashMap<String, Vec<Posting>>,
+}
+
+impl Index {
+    /// An empty index that splits text into words, as Lumen always has.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Methods that don't need to know anything about the tokenizer.
+impl<T> Index<T> {
+    pub fn len(&self) -> usize {
+        self.documents.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.documents.is_empty()
+    }
+
+    /// How many different terms the index knows.
+    pub fn term_count(&self) -> usize {
+        self.postings.len()
+    }
+
+    pub fn document(&self, id: DocId) -> Option<&Document> {
+        self.documents.get(id.0)
+    }
+}
+
+impl<T: Tokenizer> Index<T> {
+    /// An empty index that uses `tokenizer`.
+    pub fn with_tokenizer(tokenizer: T) -> Self {
+        Index {
+            tokenizer,
+            documents: Vec::new(),
+            postings: HashMap::new(),
+        }
+    }
+
+    /// Adds a document, taking ownership of its text, and returns its id.
+    pub fn add(&mut self, path: &str, text: String) -> DocId {
+        let id = DocId(self.documents.len());
+        let tokens = self.tokenizer.tokenize(&text);
+        let mut counts: HashMap<String, usize> = HashMap::new();
+        for token in &tokens {
+            *counts
+                .entry(self.tokenizer.normalise(token.text))
+                .or_insert(0) += 1;
+        }
+        let words = tokens.len();
+        for (term, count) in counts {
+            self.postings.entry(term).or_default().push(Posting {
+                document: id,
+                count,
+            });
+        }
+        self.documents.push(Document {
+            id,
+            path: path.to_string(),
+            text,
+            words,
+        });
+        id
+    }
+
+    /// The documents containing `word`, most occurrences first. The word is
+    /// normalised by the tokenizer first, so the search ignores case.
+    pub fn search(&self, word: &str) -> Vec<(&Document, usize)> {
+        let mut results = Vec::new();
+        if let Some(postings) = self.postings.get(&self.tokenizer.normalise(word)) {
+            for posting in postings {
+                results.push((&self.documents[posting.document.0], posting.count));
+            }
+        }
+        results.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.path.cmp(&b.0.path)));
+        results
+    }
+
+    /// The documents containing `word`, scored by `scorer`, best first.
+    pub fn rank<S: Scorer>(&self, word: &str, scorer: &S) -> Vec<(&Document, f64)> {
+        let mut results = Vec::new();
+        if let Some(postings) = self.postings.get(&self.tokenizer.normalise(word)) {
+            for posting in postings {
+                let document = &self.documents[posting.document.0];
+                let stats = TermStats {
+                    count: posting.count,
+                    document_words: document.words,
+                    documents_with_term: postings.len(),
+                    documents: self.documents.len(),
+                };
+                results.push((document, scorer.score(stats)));
+            }
+        }
+        results.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.path.cmp(&b.0.path)));
+        results
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::score::{Count, TfIdf};
+    use crate::tokens::Stemming;
+
+    fn sample() -> Index {
+        let mut index = Index::new();
+        index.add("a.txt", String::from("The fog.\nThe fog lifts."));
+        index.add("b.txt", String::from("\n  Ships in the fog\n"));
+        index
+    }
+
+    #[test]
+    fn documents_get_consecutive_ids_and_titles() {
+        let index = sample();
+        assert_eq!(index.len(), 2);
+        let b = index.document(DocId(1)).unwrap();
+        assert_eq!(
+            (b.id(), b.path(), b.title()),
+            (DocId(1), "b.txt", "Ships in the fog")
+        );
+        assert_eq!(b.word_count(), 4);
+        assert!(index.document(DocId(2)).is_none());
+    }
+
+    #[test]
+    fn search_ranks_by_count_and_ignores_case() {
+        let index = sample();
+        let results = index.search("FOG");
+        assert_eq!(results.len(), 2);
+        assert_eq!((results[0].0.path(), results[0].1), ("a.txt", 2));
+        assert_eq!((results[1].0.path(), results[1].1), ("b.txt", 1));
+        assert!(index.search("whale").is_empty());
+    }
+
+    #[test]
+    fn the_tokenizer_decides_what_the_terms_are() {
+        let mut index = Index::with_tokenizer(Stemming);
+        index.add("a.txt", String::from("One ship."));
+        index.add("b.txt", String::from("Ships, ships and more ships."));
+        let found: Vec<(&str, usize)> = index
+            .search("SHIP")
+            .iter()
+            .map(|(document, count)| (document.path(), *count))
+            .collect();
+        assert_eq!(found, [("b.txt", 3), ("a.txt", 1)]);
+        assert_eq!(Index::new().search("ship").len(), 0);
+    }
+
+    #[test]
+    fn rank_orders_by_the_scorer() {
+        let index = sample();
+        let by_count = index.rank("fog", &Count);
+        assert_eq!((by_count[0].0.path(), by_count[0].1), ("a.txt", 2.0));
+        // b.txt has one "fog" in 4 words; a.txt has two in 5. Both contain the term,
+        // so tf-idf ranks them by density: 0.4 beats 0.25.
+        let by_tfidf = index.rank("fog", &TfIdf);
+        assert_eq!(by_tfidf[0].0.path(), "a.txt");
+        assert!(index.rank("whale", &TfIdf).is_empty());
+    }
+
+    #[test]
+    fn terms_are_counted_once() {
+        assert_eq!(sample().term_count(), 5);
+        assert!(Index::new().is_empty());
+    }
+}

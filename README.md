@@ -186,6 +186,20 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 
 `ch12/lab` is a separate workspace, like `ch11/lab`.
 
+## Chapter 13: Traits and Generics
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch13/traits` | A trait with required and default methods, unit structs, bounds, `impl Trait` and `where` | `cargo run -p ch13-traits` |
+| `ch13/generics` | Generic functions, structs, enums and conditional methods; turbofish; monomorphisation | `cargo run -p ch13-generics` |
+| `ch13/associated` | Associated constants and types, units as types with `PhantomData`, `From<T>` | `cargo run -p ch13-associated` |
+| `ch13/orphan` | Local traits for foreign types, a blanket implementation and the newtype pattern | `cargo run -p ch13-orphan` |
+| `ch13/compile-fail` | Missing methods and bounds, unmet bounds, derive's extra bounds, orphan and overlapping implementations | `cargo test -p ch13-compile-fail` |
+| `ch13/exercises` | Exercise solutions | `cargo test -p ch13-exercises` |
+| `ch13/lab` | Lab 13: Lumen 0.4.0 with `Tokenizer` and `Scorer` traits, a generic index and ranked results | `cd ch13/lab && cargo run -- "harbour OR ship" --stem --rank tfidf data/sample.txt data/second.txt data/storm.txt` |
+
+`ch13/lab` is a separate workspace, like `ch11/lab`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

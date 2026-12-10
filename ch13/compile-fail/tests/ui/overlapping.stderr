@@ -1,0 +1,8 @@
+error[E0119]: conflicting implementations of trait `Describe` for type `i32`
+  --> tests/ui/overlapping.rs:13:1
+   |
+ 7 | impl<T: Display> Describe for T {
+   | ------------------------------- first implementation here
+...
+13 | impl Describe for i32 {
+   | ^^^^^^^^^^^^^^^^^^^^^ conflicting implementation for `i32`

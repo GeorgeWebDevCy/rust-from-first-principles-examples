@@ -21,10 +21,10 @@ jobs:
         run: cargo test --workspace
       - name: Optional feature (ch11/features with --features loud)
         run: cargo test -p ch11-features --features loud
-      - name: Lumen workspaces (ch11/lab, ch12/lab), formatting, lints, tests and docs
+      - name: Lumen workspaces (ch11/lab onwards), formatting, lints, tests and docs
         shell: bash
         run: |
-          for lab in ch11/lab ch12/lab; do
+          for lab in ch11/lab ch12/lab ch13/lab; do
             echo "::group::$lab"
             (cd "$lab" && cargo fmt --all --check \
               && cargo clippy --workspace --all-targets -- -D warnings \
