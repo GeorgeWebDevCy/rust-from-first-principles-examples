@@ -1,0 +1,7 @@
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+ --> tests/ui/option_in_result_fn.rs:2:46
+  |
+1 | fn first_word(text: &str) -> Result<String, String> {
+  | --------------------------------------------------- this function returns a `Result`
+2 |     let word = text.split_whitespace().next()?;
+  |                                              ^ use `.ok_or(...)?` to provide an error compatible with `Result<String, String>`

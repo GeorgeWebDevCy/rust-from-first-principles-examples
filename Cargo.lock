@@ -53,6 +53,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "anyhow"
+version = "1.0.105"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+
+[[package]]
 name = "calc"
 version = "0.1.0"
 
@@ -287,6 +293,41 @@ name = "ch09-states"
 version = "0.1.0"
 
 [[package]]
+name = "ch10-boxed"
+version = "0.1.0"
+
+[[package]]
+name = "ch10-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch10-custom"
+version = "0.1.0"
+
+[[package]]
+name = "ch10-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch10-libraries"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "thiserror",
+]
+
+[[package]]
+name = "ch10-panics"
+version = "0.1.0"
+
+[[package]]
+name = "ch10-results"
+version = "0.1.0"
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -414,6 +455,14 @@ dependencies = [
 [[package]]
 name = "lumen-count"
 version = "0.1.0"
+
+[[package]]
+name = "lumen-errors"
+version = "0.1.0"
+dependencies = [
+ "lumen-index",
+ "lumen-query",
+]
 
 [[package]]
 name = "lumen-freq"
@@ -559,6 +608,26 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755"
 dependencies = [
  "winapi-util",
+]
+
+[[package]]
+name = "thiserror"
+version = "2.0.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+dependencies = [
+ "thiserror-impl",
+]
+
+[[package]]
+name = "thiserror-impl"
+version = "2.0.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
 ]
 
 [[package]]

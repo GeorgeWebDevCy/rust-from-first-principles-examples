@@ -1,0 +1,10 @@
+[package]
+name = "ch10-libraries"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror = "2"
+anyhow = "1"

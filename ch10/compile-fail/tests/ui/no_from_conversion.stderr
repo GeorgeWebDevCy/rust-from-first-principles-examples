@@ -1,0 +1,17 @@
+error[E0277]: `?` couldn't convert the error to `ConfigError`
+ --> tests/ui/no_from_conversion.rs:8:46
+  |
+6 | fn parse_retries(line: &str) -> Result<u32, ConfigError> {
+  |                                 ------------------------ expected `ConfigError` because of this
+7 |     let (_, value) = line.split_once('=').ok_or(ConfigError::MissingEquals)?;
+8 |     let retries = value.trim().parse::<u32>()?;
+  |                                --------------^ the trait `From<ParseIntError>` is not implemented for `ConfigError`
+  |                                |
+  |                                this can't be annotated with `?` because it has type `Result<_, ParseIntError>`
+  |
+note: `ConfigError` needs to implement `From<ParseIntError>`
+ --> tests/ui/no_from_conversion.rs:2:1
+  |
+2 | enum ConfigError {
+  | ^^^^^^^^^^^^^^^^
+  = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait

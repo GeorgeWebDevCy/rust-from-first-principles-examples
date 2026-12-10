@@ -1,0 +1,15 @@
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+ --> tests/ui/question_in_main.rs:2:35
+  |
+1 | fn main() {
+  | --------- this function should return `Result` or `Option` to accept `?`
+2 |     let port: u16 = "8080".parse()?;
+  |                                   ^ cannot use the `?` operator in a function that returns `()`
+  |
+help: consider adding return type
+  |
+1 ~ fn main() -> Result<(), Box<dyn std::error::Error>> {
+2 |     let port: u16 = "8080".parse()?;
+3 |     println!("{port}");
+4 +     Ok(())
+  |

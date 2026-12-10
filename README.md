@@ -145,6 +145,19 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch09/exercises` | Exercise solutions | `cargo test -p ch09-exercises` |
 | `ch09/lab` | Lab 9: a query language (`AND`, `OR`, `NOT`, parentheses) for Lumen | `cd ch09/lab && cargo run -- "fog NOT keeper" data/sample.txt data/second.txt data/storm.txt` |
 
+## Chapter 10: Error Handling
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch10/panics` | `assert!`, `expect` and an index panic (pass `7` to see it) | `cargo run -p ch10-panics -- 7` |
+| `ch10/results` | `Result`, its methods, `map_err` and `?` | `cargo run -p ch10-results` |
+| `ch10/custom` | An error enum with `Display`, `Error`, `source` and `From` | `cargo run -p ch10-custom` |
+| `ch10/boxed` | `Box<dyn Error>` and `main` returning `Result` | `cd ch02 && cargo run -p ch10-boxed -- sample.txt` |
+| `ch10/libraries` | The same errors with `thiserror` and `anyhow` | `cargo run -p ch10-libraries` |
+| `ch10/compile-fail` | `?` in the wrong place, missing `From`, unused `Result`, the orphan rule | `cargo test -p ch10-compile-fail` |
+| `ch10/exercises` | Exercise solutions | `cargo test -p ch10-exercises` |
+| `ch10/lab` | Lab 10: Lumen's `LumenError`, one place for reporting and exit codes | `cd ch10/lab && cargo run -- "(fog" data/sample.txt` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.
