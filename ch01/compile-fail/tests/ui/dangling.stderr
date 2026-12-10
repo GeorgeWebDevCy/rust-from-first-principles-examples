@@ -1,0 +1,11 @@
+error[E0597]: `name` does not live long enough
+ --> tests/ui/dangling.rs:5:17
+  |
+4 |         let name = String::from("Ada");
+  |             ---- binding `name` declared here
+5 |         first = &name;
+  |                 ^^^^^ borrowed value does not live long enough
+6 |     }
+  |     - `name` dropped here while still borrowed
+7 |     println!("The first name was {first}");
+  |                                   ----- borrow later used here

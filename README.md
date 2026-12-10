@@ -1,0 +1,49 @@
+# Rust from First Principles: Code Companion
+
+Every program, exercise solution and lab from *Rust from First Principles: A Complete
+Course in Safe Systems, Concurrency and AI* by George Nicolaou.
+
+Each chapter has its own folder. Each program is a small Cargo package with tests that
+check its output, so what the book prints is what you'll see.
+
+## Setup (Windows, macOS, Linux)
+
+1. Install Rust with rustup from <https://rustup.rs>. Chapter 1 and Appendix A walk
+   through it for each operating system.
+   - **Windows:** rustup offers to install the Visual Studio C++ build tools that Rust
+     needs for linking. Accept that option.
+   - **macOS:** if you haven't already, run `xcode-select --install` for the linker.
+   - **Linux:** install your distribution's C build tools (for example `build-essential`
+     on Debian/Ubuntu).
+2. Clone this repository and open a terminal in it. The `rust-toolchain.toml` file makes
+   rustup use the exact compiler version the book was tested with (Rust 1.96.0). rustup
+   downloads it the first time you run `cargo`.
+
+## Run and test
+
+```text
+cargo run -p hello              # Chapter 1's first program
+cargo run -p greet -- Ada       # pass arguments after --
+cargo test --workspace          # every program and lesson
+cargo clippy --workspace --all-targets
+cargo fmt --all --check
+```
+
+## Chapter 1: Why Rust?
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch01/hello` | The program `cargo new` creates | `cargo run -p hello` |
+| `ch01/greet` | Reading a command-line argument | `cargo run -p greet -- Ada` |
+| `ch01/scores` | The tidy version after clippy's advice | `cargo run -p scores` |
+| `ch01/lint-demo` | An untidy program for clippy to criticise (outside the workspace) | `cargo clippy --manifest-path ch01/lint-demo/Cargo.toml` |
+| `ch01/compile-fail` | Programs the compiler must reject, with their exact errors in `tests/ui/*.stderr` | `cargo test -p ch01-compile-fail` |
+| `ch01/fixes` | Working versions of those programs | `cargo run -p ch01-fixes --bin dangling_fixed` |
+
+The compile-fail tests use [trybuild](https://crates.io/crates/trybuild). If a newer
+compiler words an error differently, the test fails on purpose. The book's text is
+checked against these files.
+
+## Licence
+
+The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

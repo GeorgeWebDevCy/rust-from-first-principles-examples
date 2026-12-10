@@ -1,0 +1,10 @@
+# Not part of the workspace: clippy is meant to complain about this program.
+[package]
+name = "lint-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]

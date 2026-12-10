@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `scores` as mutable because it is also borrowed as immutable
+ --> tests/ui/invalidation.rs:5:13
+  |
+3 |     for score in &scores {
+  |                  -------
+  |                  |
+  |                  immutable borrow occurs here
+  |                  immutable borrow later used here
+4 |         if *score > 80 {
+5 |             scores.push(*score + 5);
+  |             ^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
