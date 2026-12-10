@@ -1,0 +1,10 @@
+error[E0423]: expected function, found macro `println`
+ --> tests/ui/ex02_no_bang.rs:2:5
+  |
+2 |     println("Hello, world!");
+  |     ^^^^^^^ not a function
+  |
+help: use `!` to invoke the macro
+  |
+2 |     println!("Hello, world!");
+  |            +

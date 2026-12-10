@@ -1,0 +1,5 @@
+error[E0601]: `main` function not found in crate `$CRATE`
+ --> tests/ui/ex02_mian.rs:3:2
+  |
+3 | }
+  |  ^ consider adding a `main` function to `$DIR/tests/ui/ex02_mian.rs`

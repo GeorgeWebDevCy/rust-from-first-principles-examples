@@ -39,6 +39,7 @@ cargo fmt --all --check
 | `ch01/lint-demo` | An untidy program for clippy to criticise (outside the workspace) | `cargo clippy --manifest-path ch01/lint-demo/Cargo.toml` |
 | `ch01/compile-fail` | Programs the compiler must reject, with their exact errors in `tests/ui/*.stderr` | `cargo test -p ch01-compile-fail` |
 | `ch01/fixes` | Working versions of those programs | `cargo run -p ch01-fixes --bin dangling_fixed` |
+| `ch01/exercises` | Exercise solutions (3, 5, 6; Exercise 2 is in `compile-fail`) | `cargo run -p ch01-exercises --bin two_names -- Ada Lovelace` |
 
 The compile-fail tests use [trybuild](https://crates.io/crates/trybuild). If a newer
 compiler words an error differently, the test fails on purpose. The book's text is

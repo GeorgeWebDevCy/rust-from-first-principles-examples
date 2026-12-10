@@ -1,0 +1,7 @@
+error[E0765]: unterminated double quote string
+ --> tests/ui/ex02_unterminated.rs:2:14
+  |
+2 |       println!("Hello, world!);
+  |  ______________^
+3 | | }
+  | |__^

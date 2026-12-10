@@ -10,6 +10,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch01-exercises"
+version = "0.1.0"
+
+[[package]]
 name = "ch01-fixes"
 version = "0.1.0"
 
