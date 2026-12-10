@@ -1,0 +1,16 @@
+error[E0382]: borrow of moved value: `window`
+  --> tests/ui/consumed_by_method.rs:26:38
+   |
+21 |     let window = Rectangle {
+   |         ------ move occurs because `window` has type `Rectangle`, which does not implement the `Copy` trait
+...
+25 |     let square = window.into_square();
+   |                         ------------- `window` moved due to this method call
+26 |     println!("{} {}", square.area(), window.area());
+   |                                      ^^^^^^ value borrowed here after move
+   |
+note: `Rectangle::into_square` takes ownership of the receiver `self`, which moves `window`
+  --> tests/ui/consumed_by_method.rs:11:20
+   |
+11 |     fn into_square(self) -> Rectangle {
+   |                    ^^^^

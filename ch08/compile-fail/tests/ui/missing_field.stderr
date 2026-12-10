@@ -1,0 +1,5 @@
+error[E0063]: missing field `pages` in initializer of `Book`
+ --> tests/ui/missing_field.rs:7:16
+  |
+7 |     let book = Book {
+  |                ^^^^ missing `pages`

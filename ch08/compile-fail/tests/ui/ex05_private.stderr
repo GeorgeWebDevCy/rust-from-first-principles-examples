@@ -1,0 +1,18 @@
+error[E0603]: tuple struct constructor `Percentage` is private
+  --> tests/ui/ex05_private.rs:12:27
+   |
+ 2 |     pub struct Percentage(u8);
+   |                           -- a constructor is private if any of the fields is private
+...
+12 |     let too_much = units::Percentage(250);
+   |                           ^^^^^^^^^^ private tuple struct constructor
+   |
+note: the tuple struct constructor `Percentage` is defined here
+  --> tests/ui/ex05_private.rs:2:5
+   |
+ 2 |     pub struct Percentage(u8);
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider making the field publicly accessible
+   |
+ 2 |     pub struct Percentage(pub u8);
+   |                           +++

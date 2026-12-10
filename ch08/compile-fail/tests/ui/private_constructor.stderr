@@ -1,0 +1,8 @@
+error[E0451]: field `balance` of struct `Account` is private
+  --> tests/ui/private_constructor.rs:20:9
+   |
+18 |     let account = bank::Account {
+   |                   ------------- in this type
+19 |         owner: String::from("Ada"),
+20 |         balance: 1_000_000,
+   |         ^^^^^^^ private field

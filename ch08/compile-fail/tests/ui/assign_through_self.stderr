@@ -1,0 +1,10 @@
+error[E0594]: cannot assign to `self.count`, which is behind a `&` reference
+ --> tests/ui/assign_through_self.rs:7:9
+  |
+7 |         self.count = 0;
+  |         ^^^^^^^^^^^^^^ `self` is a `&` reference, so it cannot be written to
+  |
+help: consider changing this to be a mutable reference
+  |
+6 |     fn reset(&mut self) {
+  |               +++

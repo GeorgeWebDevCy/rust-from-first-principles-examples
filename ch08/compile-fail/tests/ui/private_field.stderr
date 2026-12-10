@@ -1,0 +1,5 @@
+error[E0616]: field `balance` of struct `Account` is private
+  --> tests/ui/private_field.rs:19:13
+   |
+19 |     account.balance = 1_000_000;
+   |             ^^^^^^^ private field

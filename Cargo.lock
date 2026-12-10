@@ -229,6 +229,33 @@ name = "ch07-statics"
 version = "0.1.0"
 
 [[package]]
+name = "ch08-builder"
+version = "0.1.0"
+
+[[package]]
+name = "ch08-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch08-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch08-methods"
+version = "0.1.0"
+
+[[package]]
+name = "ch08-structs"
+version = "0.1.0"
+
+[[package]]
+name = "ch08-visibility"
+version = "0.1.0"
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -360,6 +387,13 @@ version = "0.1.0"
 [[package]]
 name = "lumen-freq"
 version = "0.1.0"
+
+[[package]]
+name = "lumen-index"
+version = "0.1.0"
+dependencies = [
+ "lumen-tokens",
+]
 
 [[package]]
 name = "lumen-lab"

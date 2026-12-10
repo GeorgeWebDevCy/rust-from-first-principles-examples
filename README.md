@@ -120,6 +120,18 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch07/exercises` | Exercise solutions | `cargo test -p ch07-exercises` |
 | `ch07/lab` | Lab 7: Lumen's zero-copy tokenizer | `cargo run -p lumen-tokens -- ch02/sample.txt keeper` |
 
+## Chapter 8: Structs and Methods
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch08/structs` | Named-field, tuple and unit structs; shorthand, update syntax, destructuring | `cargo run -p ch08-structs` |
+| `ch08/methods` | Associated functions, constants, `&self`, `&mut self` and `self` | `cargo run -p ch08-methods` |
+| `ch08/builder` | The builder pattern and `Default` | `cargo run -p ch08-builder` |
+| `ch08/visibility` | Private fields protecting an invariant | `cargo run -p ch08-visibility` |
+| `ch08/compile-fail` | Missing fields, private fields, `&self` vs `&mut self`, consuming methods, newtypes | `cargo test -p ch08-compile-fail` |
+| `ch08/exercises` | Exercise solutions | `cargo test -p ch08-exercises` |
+| `ch08/lab` | Lab 8: Lumen's `Document` and inverted `Index` | `cargo run -p lumen-index -- the ch02/sample.txt ch02/second.txt` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.
