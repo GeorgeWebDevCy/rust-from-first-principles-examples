@@ -200,6 +200,20 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 
 `ch13/lab` is a separate workspace, like `ch11/lab`.
 
+## Chapter 14: Trait Objects and Dynamic Dispatch
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch14/objects` | `&dyn Shape`, mixed collections of `Box<dyn Shape>`, a type chosen at run time, fat-pointer sizes | `cargo run -p ch14-objects` |
+| `ch14/compat` | Dyn compatibility, with `where Self: Sized` on generic methods and constructors | `cargo run -p ch14-compat` |
+| `ch14/impl-trait` | `impl Trait` in return position, and `Box<dyn Iterator>` when the type varies | `cargo run -p ch14-impl-trait` |
+| `ch14/benchmarks` | Static against dynamic dispatch | `cargo bench -p ch14-benchmarks` |
+| `ch14/compile-fail` | Dyn-incompatible traits, mixed and unsized vectors, two types behind one `impl Trait`, a borrowed value in a `Box<dyn Trait>` | `cargo test -p ch14-compile-fail` |
+| `ch14/exercises` | Exercise solutions | `cargo test -p ch14-exercises` |
+| `ch14/lab` | Lab 14: Lumen 0.5.0 with a registry of output formats and a scorer chosen at run time | `cd ch14/lab && cargo run -- keeper --format json data/sample.txt data/storm.txt` |
+
+`ch14/lab` is a separate workspace, like `ch11/lab`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

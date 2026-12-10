@@ -1,0 +1,15 @@
+error[E0038]: the trait `Scorer` is not dyn compatible
+ --> tests/ui/associated_const.rs:7:30
+  |
+7 | fn choose(fast: bool) -> Box<dyn Scorer> {
+  |                              ^^^^^^^^^^ `Scorer` is not dyn compatible
+  |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+ --> tests/ui/associated_const.rs:2:11
+  |
+1 | trait Scorer {
+  |       ------ this trait is not dyn compatible...
+2 |     const NAME: &'static str;
+  |           ^^^^ ...because it contains associated const `NAME`
+  = help: consider moving `NAME` to another trait

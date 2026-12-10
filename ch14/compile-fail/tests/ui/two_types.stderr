@@ -1,0 +1,25 @@
+error[E0308]: `if` and `else` have incompatible types
+ --> tests/ui/two_types.rs:5:9
+  |
+2 | /     if descending {
+3 | |         (0..3).rev()
+  | |         ------------ expected because of this
+4 | |     } else {
+5 | |         0..3
+  | |         ^^^^ expected `Rev<Range<{integer}>>`, found `Range<{integer}>`
+6 | |     }
+  | |_____- `if` and `else` have incompatible types
+  |
+  = note: expected struct `Rev<std::ops::Range<{integer}>>`
+             found struct `std::ops::Range<{integer}>`
+help: you could change the return type to be a boxed trait object
+  |
+1 - fn numbers(descending: bool) -> impl Iterator<Item = u32> {
+1 + fn numbers(descending: bool) -> Box<dyn Iterator<Item = u32>> {
+  |
+help: if you change the return type to expect trait objects, box the returned expressions
+  |
+3 ~         Box::new((0..3).rev())
+4 |     } else {
+5 ~         Box::new(0..3)
+  |

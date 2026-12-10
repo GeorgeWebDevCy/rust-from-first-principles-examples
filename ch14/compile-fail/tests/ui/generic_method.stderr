@@ -1,0 +1,16 @@
+error[E0038]: the trait `Logger` is not dyn compatible
+  --> tests/ui/generic_method.rs:11:24
+   |
+11 | fn record(logger: &mut dyn Logger) {
+   |                        ^^^^^^^^^^ `Logger` is not dyn compatible
+   |
+note: for a trait to be dyn compatible it needs to allow building a vtable
+      for more information, visit <https://doc.rust-lang.org/reference/items/traits.html#dyn-compatibility>
+  --> tests/ui/generic_method.rs:6:8
+   |
+ 3 | trait Logger {
+   |       ------ this trait is not dyn compatible...
+...
+ 6 |     fn log<T: Display>(&mut self, value: T) {
+   |        ^^^ ...because method `log` has generic type parameters
+   = help: consider moving `log` to another trait

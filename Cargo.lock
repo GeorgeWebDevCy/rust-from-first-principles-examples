@@ -534,6 +534,36 @@ name = "ch13-traits"
 version = "0.1.0"
 
 [[package]]
+name = "ch14-benchmarks"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+]
+
+[[package]]
+name = "ch14-compat"
+version = "0.1.0"
+
+[[package]]
+name = "ch14-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch14-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch14-impl-trait"
+version = "0.1.0"
+
+[[package]]
+name = "ch14-objects"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

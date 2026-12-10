@@ -1,0 +1,9 @@
+error[E0277]: the size for values of type `(dyn Shape + 'static)` cannot be known at compilation time
+ --> tests/ui/unsized_vec.rs:6:13
+  |
+6 |     shapes: Vec<dyn Shape>,
+  |             ^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+  |
+  = help: the trait `Sized` is not implemented for `(dyn Shape + 'static)`
+note: required by an implicit `Sized` bound in `Vec`
+ --> $RUST/alloc/src/vec/mod.rs

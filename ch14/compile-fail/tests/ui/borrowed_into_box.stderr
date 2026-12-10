@@ -1,0 +1,12 @@
+error: lifetime may not live long enough
+ --> tests/ui/borrowed_into_box.rs:4:5
+  |
+3 | fn label(text: &str) -> Box<dyn Display> {
+  |                - let's call the lifetime of this reference `'1`
+4 |     Box::new(text)
+  |     ^^^^^^^^^^^^^^ returning this value requires that `'1` must outlive `'static`
+  |
+help: to declare that the trait object captures data from argument `text`, you can add an explicit `'_` lifetime bound
+  |
+3 | fn label(text: &str) -> Box<dyn Display + '_> {
+  |                                         ++++
