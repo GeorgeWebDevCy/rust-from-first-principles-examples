@@ -1,0 +1,11 @@
+error[E0432]: unresolved import `library::Book`
+ --> tests/ui/unresolved_import.rs:7:5
+  |
+7 | use library::Book;
+  |     ^^^^^^^^^^^^^ no `Book` in `library`
+  |
+help: consider importing this struct instead
+  |
+7 - use library::Book;
+7 + use crate::library::catalogue::Book;
+  |

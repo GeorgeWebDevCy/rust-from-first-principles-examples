@@ -1,0 +1,8 @@
+error[E0583]: file not found for module `length`
+ --> tests/ui/missing_module_file.rs:1:1
+  |
+1 | mod length;
+  | ^^^^^^^^^^^
+  |
+  = help: to create the module `length`, create file "$DIR/tests/ui/length.rs" or "$DIR/tests/ui/length/mod.rs"
+  = note: if there is a `mod length` elsewhere in the crate already, import it with `use crate::...` instead

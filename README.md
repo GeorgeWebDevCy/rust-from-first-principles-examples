@@ -158,6 +158,20 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch10/exercises` | Exercise solutions | `cargo test -p ch10-exercises` |
 | `ch10/lab` | Lab 10: Lumen's `LumenError`, one place for reporting and exit codes | `cd ch10/lab && cargo run -- "(fog" data/sample.txt` |
 
+## Chapter 11: Crates, Modules and Packages
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch11/modules` | Inline modules, paths, `use`, `pub use`, `pub(super)` and `pub(crate)` | `cargo run -p ch11-modules` |
+| `ch11/files` | A library split across files, used by its own binary, with doctests | `cargo run -p ch11-files` |
+| `ch11/features` | An optional Cargo feature, `loud` | `cargo run -p ch11-features --features loud` |
+| `ch11/compile-fail` | Private items, bad imports, missing module files, too many `super`s, feature-gated items | `cargo test -p ch11-compile-fail` |
+| `ch11/exercises` | Exercise solutions | `cargo test -p ch11-exercises` |
+| `ch11/lab` | Lab 11: Lumen as its own workspace, `lumen-core` (library) and `lumen-cli` (the `lumen` program) | `cd ch11/lab && cargo run -- "fog NOT keeper" data/sample.txt data/second.txt data/storm.txt` |
+
+`ch11/lab` is a separate workspace (excluded from the top-level one), so run its
+commands from inside that folder: `cargo test`, `cargo doc --open`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

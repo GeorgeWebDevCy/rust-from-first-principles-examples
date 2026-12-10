@@ -1,0 +1,11 @@
+error[E0603]: function `cents_per_day` is private
+ --> tests/ui/private_function.rs:8:29
+  |
+8 |     println!("{}", pricing::cents_per_day());
+  |                             ^^^^^^^^^^^^^ private function
+  |
+note: the function `cents_per_day` is defined here
+ --> tests/ui/private_function.rs:2:5
+  |
+2 |     fn cents_per_day() -> u32 {
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^

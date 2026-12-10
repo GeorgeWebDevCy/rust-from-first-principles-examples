@@ -1,0 +1,13 @@
+error[E0425]: cannot find function `shout` in crate `ch11_features`
+ --> tests/ui/feature_gated.rs:2:35
+  |
+2 |     println!("{}", ch11_features::shout("fog"));
+  |                                   ^^^^^ not found in `ch11_features`
+  |
+note: found an item that was configured out
+ --> $WORKSPACE/ch11/features/src/lib.rs
+  |
+  | #[cfg(feature = "loud")]
+  |       ---------------- the item is gated behind the `loud` feature
+  | pub fn shout(text: &str) -> String {
+  |        ^^^^^

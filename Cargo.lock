@@ -328,6 +328,30 @@ name = "ch10-results"
 version = "0.1.0"
 
 [[package]]
+name = "ch11-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "ch11-features",
+ "trybuild",
+]
+
+[[package]]
+name = "ch11-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch11-features"
+version = "0.1.0"
+
+[[package]]
+name = "ch11-files"
+version = "0.1.0"
+
+[[package]]
+name = "ch11-modules"
+version = "0.1.0"
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"

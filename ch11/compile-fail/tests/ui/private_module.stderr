@@ -1,0 +1,13 @@
+error[E0603]: module `checks` is private
+  --> tests/ui/private_module.rs:10:29
+   |
+10 |     println!("{}", library::checks::plausible_year(1200));
+   |                             ^^^^^^  -------------- function `plausible_year` is not publicly re-exported
+   |                             |
+   |                             private module
+   |
+note: the module `checks` is defined here
+  --> tests/ui/private_module.rs:2:5
+   |
+ 2 |     mod checks {
+   |     ^^^^^^^^^^

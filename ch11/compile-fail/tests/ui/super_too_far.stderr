@@ -1,0 +1,5 @@
+error[E0433]: too many leading `super` keywords
+ --> tests/ui/super_too_far.rs:8:27
+  |
+8 |             super::super::super::open()
+  |                           ^^^^^ there are too many leading `super` keywords

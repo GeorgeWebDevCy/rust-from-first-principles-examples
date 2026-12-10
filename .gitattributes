@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.stderr text eol=lf
 ch10/lab/data/latin1.txt -text
+ch11/lab/data/latin1.txt -text
