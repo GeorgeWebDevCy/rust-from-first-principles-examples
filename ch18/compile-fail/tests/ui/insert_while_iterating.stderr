@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `counts` as mutable because it is also borrowed as immutable
+ --> tests/ui/insert_while_iterating.rs:8:13
+  |
+6 |     for (word, count) in &counts {
+  |                          -------
+  |                          |
+  |                          immutable borrow occurs here
+  |                          immutable borrow later used here
+7 |         if *count > 1 {
+8 |             counts.insert(format!("{word}s"), 1);
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here

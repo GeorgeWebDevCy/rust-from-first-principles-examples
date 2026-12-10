@@ -1,0 +1,9 @@
+error[E0499]: cannot borrow `balances` as mutable more than once at a time
+ --> tests/ui/two_get_mut.rs:7:14
+  |
+6 |     let from = balances.get_mut("ada").unwrap();
+  |                -------- first mutable borrow occurs here
+7 |     let to = balances.get_mut("grace").unwrap();
+  |              ^^^^^^^^ second mutable borrow occurs here
+8 |     *from -= 10;
+  |     ----------- first borrow later used here

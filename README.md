@@ -255,8 +255,15 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch17/compile-fail` | `collect` without a type, an unused lazy `map`, changing a vector while iterating, using it after `into_iter`, an iterator over a local, references collected as values | `cargo test -p ch17-compile-fail` |
 | `ch17/exercises` | Exercise solutions | `cargo test -p ch17-exercises` |
 | `ch17/lab` | Lab 17: Lumen 0.8.0 rewritten with iterator pipelines, a lazy tokenizer, and a tokenizer benchmark against the old loops | `cd ch17/lab && cargo bench -p lumen-core --bench search` |
+| `ch18/vectors` | How a `Vec` grows, `with_capacity`, `remove`/`swap_remove`, `sort_unstable`, `dedup`, `binary_search`, `drain`, and `VecDeque` as a ring buffer | `cargo run -p ch18-vectors` |
+| `ch18/maps` | The entry API, `get_disjoint_mut`, keys of your own type, and `BTreeMap` ranges | `cargo run -p ch18-maps` |
+| `ch18/sets-heaps` | `HashSet`, `BTreeSet` set operations, `BinaryHeap`, `Reverse`, and the best k of many | `cargo run -p ch18-sets-heaps` |
+| `ch18/benchmarks` | Lookups in a `Vec`, a sorted `Vec`, a `HashSet` and a `BTreeSet`; emptying a `Vec` and a `VecDeque` from the front | `cargo bench -p ch18-benchmarks` |
+| `ch18/compile-fail` | A key without `Hash`, `f64` in a `BTreeSet`, a reference across `push`, two `get_mut`s, inserting while iterating | `cargo test -p ch18-compile-fail` |
+| `ch18/exercises` | Exercise solutions | `cargo test -p ch18-exercises` |
+| `ch18/lab` | Lab 18: Lumen 0.9.0 with a heap-based top k, a sorted vocabulary for `--like` and prefix search, and hints for unindexed words | `cd ch18/lab && cargo bench -p lumen-core --bench search` |
 
-`ch17/lab` is a separate workspace, like `ch11/lab`.
+`ch17/lab` and `ch18/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

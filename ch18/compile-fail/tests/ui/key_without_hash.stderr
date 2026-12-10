@@ -1,0 +1,13 @@
+error[E0277]: the trait bound `Cell: Hash` is not satisfied
+  --> tests/ui/key_without_hash.rs:12:11
+   |
+12 |     board.insert(Cell { row: 0, column: 0 }, 'X');
+   |           ^^^^^^ the trait `Hash` is not implemented for `Cell`
+   |
+note: required by a bound in `HashMap::<K, V, S, A>::insert`
+  --> $RUST/std/src/collections/hash/map.rs
+help: consider annotating `Cell` with `#[derive(Hash)]`
+   |
+ 5 + #[derive(Hash)]
+ 6 | struct Cell {
+   |

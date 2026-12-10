@@ -656,6 +656,36 @@ name = "ch17-exercises"
 version = "0.1.0"
 
 [[package]]
+name = "ch18-benchmarks"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+]
+
+[[package]]
+name = "ch18-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch18-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch18-maps"
+version = "0.1.0"
+
+[[package]]
+name = "ch18-sets-heaps"
+version = "0.1.0"
+
+[[package]]
+name = "ch18-vectors"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

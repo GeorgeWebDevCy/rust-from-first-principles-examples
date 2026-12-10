@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `names` as mutable because it is also borrowed as immutable
+ --> tests/ui/reference_then_push.rs:5:5
+  |
+4 |     let first = &names[0];
+  |                  ----- immutable borrow occurs here
+5 |     names.push(String::from("Grace"));
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here
+6 |     println!("{first}");
+  |                ----- immutable borrow later used here

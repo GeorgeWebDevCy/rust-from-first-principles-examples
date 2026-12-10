@@ -1,0 +1,272 @@
+//! `lumen`: search plain-text files with AND, OR and NOT, and rank the results.
+use std::cmp::Reverse;
+use std::error::Error;
+use std::fs;
+use std::io::{self, Write};
+use std::process;
+
+use clap::{Parser, ValueEnum};
+use lumen_core::pipeline::{min_words, path_contains, title_boost};
+use lumen_core::{
+    Count, DocId, Formats, Hit, Index, LumenError, OutputFormat, Pipeline, Query, Report, Scorer,
+    Stemming, TfIdf, Tokenizer, index_files, index_files_with, topk::top_k,
+};
+
+/// Search plain-text files with AND, OR and NOT.
+#[derive(Parser)]
+#[command(name = "lumen", version)]
+struct Args {
+    /// The query, such as "fog AND NOT (ships OR gulls)"
+    query: String,
+    /// The files to search
+    #[arg(required = true)]
+    files: Vec<String>,
+    /// How to rank the matching documents
+    #[arg(long, value_enum, default_value_t = Ranking::Count)]
+    rank: Ranking,
+    /// Treat simple plurals as the same word ("ships" finds "ship")
+    #[arg(long)]
+    stem: bool,
+    /// How to print the results: text, json, csv, paths or markdown
+    #[arg(long, default_value = "text")]
+    format: String,
+    /// Rank the matches by how similar their words are to FILE's
+    #[arg(long, value_name = "FILE", conflicts_with = "rank")]
+    like: Option<String>,
+    /// Only documents of at least N words
+    #[arg(long, value_name = "N")]
+    min_words: Option<usize>,
+    /// Only documents of at most N words
+    #[arg(long, value_name = "N")]
+    max_words: Option<usize>,
+    /// Only documents whose path contains TEXT
+    #[arg(long = "in", value_name = "TEXT")]
+    within: Option<String>,
+    /// Multiply the score of documents whose title has a query word by FACTOR
+    #[arg(long, value_name = "FACTOR", value_parser = positive)]
+    boost_title: Option<f64>,
+    /// Show at most N results
+    #[arg(long, value_name = "N")]
+    top: Option<usize>,
+}
+
+/// Parses a number greater than zero. Clap calls it through a function pointer.
+fn positive(text: &str) -> Result<f64, String> {
+    match text.parse::<f64>() {
+        Ok(value) if value.is_finite() && value > 0.0 => Ok(value),
+        _ => Err(format!("{text:?} is not a number greater than 0")),
+    }
+}
+
+/// The ranking pipeline the options ask for. Its stages may borrow `args`.
+fn build_pipeline<'a>(args: &'a Args, query: &Query) -> Pipeline<'a> {
+    let mut pipeline = Pipeline::new();
+    if let Some(n) = args.min_words {
+        pipeline = pipeline.keep("min-words", min_words(n));
+    }
+    if let Some(n) = args.max_words {
+        // A closure written in place. `move` copies `n` into it.
+        pipeline = pipeline.keep("max-words", move |document| document.word_count() <= n);
+    }
+    if let Some(text) = &args.within {
+        pipeline = pipeline.keep("in", path_contains(text));
+    }
+    if let Some(factor) = args.boost_title {
+        let mut terms = Vec::new();
+        for term in query.terms() {
+            terms.push(term.to_string());
+        }
+        pipeline = pipeline.adjust("boost-title", title_boost(terms, factor));
+    }
+    if let Some(n) = args.top {
+        pipeline = pipeline.limit(n);
+    }
+    pipeline
+}
+
+/// The scorers a user can choose on the command line.
+#[derive(Clone, Copy, ValueEnum)]
+enum Ranking {
+    /// Most occurrences first
+    Count,
+    /// Rarer and denser words count for more
+    Tfidf,
+}
+
+/// A format the library doesn't know about, added by this program.
+struct Markdown;
+
+impl OutputFormat for Markdown {
+    fn name(&self) -> &str {
+        "markdown"
+    }
+
+    fn write(&self, report: &Report, out: &mut dyn Write) -> io::Result<()> {
+        writeln!(out, "| Score | Document | Title |")?;
+        writeln!(out, "|---:|---|---|")?;
+        for hit in &report.hits {
+            let title = hit.title.replace('|', "\\|");
+            writeln!(out, "| {:.2} | `{}` | {title} |", hit.score, hit.path)?;
+        }
+        Ok(())
+    }
+}
+
+fn run(args: &Args) -> Result<(), LumenError> {
+    let query = Query::parse(&args.query)?;
+
+    let mut formats = Formats::default();
+    formats.register(Box::new(Markdown));
+    let Some(format) = formats.find(&args.format) else {
+        return Err(LumenError::UnknownFormat {
+            name: args.format.clone(),
+            known: formats.names().join(", "),
+        });
+    };
+
+    // A scorer chosen at run time: one variable, whichever type it is.
+    let scorer: Box<dyn Scorer> = match args.rank {
+        Ranking::Count => Box::new(Count),
+        Ranking::Tfidf => Box::new(TfIdf),
+    };
+
+    let like = match &args.like {
+        Some(path) => Some(fs::read_to_string(path).map_err(|source| LumenError::Read {
+            path: path.clone(),
+            source,
+        })?),
+        None => None,
+    };
+    let ranking = Ranker {
+        scorer: scorer.as_ref(),
+        like: like.as_deref(),
+    };
+    let pipeline = build_pipeline(args, &query);
+
+    // The tokenizer stays a generic parameter of the index, so it still needs a branch.
+    if args.stem {
+        let index = index_files_with(&args.files, Stemming)?;
+        print(&query, &index, &ranking, &pipeline, format)
+    } else {
+        print(
+            &query,
+            &index_files(&args.files)?,
+            &ranking,
+            &pipeline,
+            format,
+        )
+    }
+}
+
+/// How to order the matches: by a scorer, or by similarity to a file's text.
+struct Ranker<'a> {
+    scorer: &'a dyn Scorer,
+    like: Option<&'a str>,
+}
+
+impl Ranker<'_> {
+    fn name(&self) -> &'static str {
+        match self.like {
+            Some(_) => "similarity",
+            None => self.scorer.name(),
+        }
+    }
+
+    fn rank<T: Tokenizer>(&self, query: &Query, index: &Index<T>) -> Vec<(DocId, f64)> {
+        let Some(text) = self.like else {
+            return query.ranked(index, self.scorer);
+        };
+        let mut ranked = Vec::new();
+        for (id, similarity) in index.rank_like(&query.run(index), text) {
+            ranked.push((id, f64::from(similarity)));
+        }
+        ranked
+    }
+}
+
+fn print<T: Tokenizer>(
+    query: &Query,
+    index: &Index<T>,
+    ranker: &Ranker,
+    pipeline: &Pipeline,
+    format: &dyn OutputFormat,
+) -> Result<(), LumenError> {
+    let mut ranked = Vec::new();
+    for (id, score) in ranker.rank(query, index) {
+        if let Some(document) = index.document(id) {
+            ranked.push((document, score));
+        }
+    }
+    let mut hits = Vec::new();
+    for (document, score) in pipeline.apply(ranked) {
+        hits.push(Hit {
+            path: document.path(),
+            title: document.title(),
+            score,
+        });
+    }
+    let nothing_found = hits.is_empty();
+    let report = Report {
+        query: query.to_text(),
+        ranking: ranker.name(),
+        hits,
+        searched: index.len(),
+    };
+    let mut out = io::stdout().lock();
+    format.write(&report, &mut out).map_err(LumenError::Write)?;
+    if nothing_found {
+        // Hints go to standard error, so they never mix with JSON or CSV output.
+        for term in query.terms() {
+            let similar = similar_terms(index, term);
+            if !similar.is_empty() {
+                eprintln!("hint: {term:?} is not indexed; try {}", similar.join(", "));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Up to five indexed terms that share the longest possible prefix (three
+/// characters at least) with `word`, found in the most documents first. A word
+/// the index knows has no suggestions.
+fn similar_terms<'i, T: Tokenizer>(index: &'i Index<T>, word: &str) -> Vec<&'i str> {
+    if !index.search(word).is_empty() {
+        return Vec::new();
+    }
+    let chars: Vec<(usize, char)> = word.char_indices().collect();
+    for keep in (3..chars.len()).rev() {
+        let prefix = &word[..chars[keep].0];
+        let terms = index.terms_with_prefix(prefix);
+        if !terms.is_empty() {
+            // Most documents first; of equal counts, the alphabetically first.
+            let best = top_k(
+                terms
+                    .into_iter()
+                    .map(|(term, documents)| (documents, Reverse(term))),
+                5,
+            );
+            return best.into_iter().map(|(_, Reverse(term))| term).collect();
+        }
+    }
+    Vec::new()
+}
+
+/// The error and each of its causes, joined with ": ".
+fn report(error: &dyn Error) -> String {
+    let mut text = error.to_string();
+    let mut current = error.source();
+    while let Some(cause) = current {
+        text.push_str(": ");
+        text.push_str(&cause.to_string());
+        current = cause.source();
+    }
+    text
+}
+
+fn main() {
+    let args = Args::parse();
+    if let Err(error) = run(&args) {
+        eprintln!("lumen: {}", report(&error));
+        process::exit(error.exit_code());
+    }
+}
