@@ -2,3 +2,4 @@
 *.stderr text eol=lf
 ch10/lab/data/latin1.txt -text
 ch11/lab/data/latin1.txt -text
+ch12/lab/data/latin1.txt -text

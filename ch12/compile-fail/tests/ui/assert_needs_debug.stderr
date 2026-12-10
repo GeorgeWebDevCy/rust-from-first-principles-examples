@@ -1,0 +1,25 @@
+error[E0277]: `Point` doesn't implement `Debug`
+  --> tests/ui/assert_needs_debug.rs:10:5
+   |
+10 |     assert_eq!(a, b);
+   |     ^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Point`
+   |
+   = note: add `#[derive(Debug)]` to `Point` or manually `impl Debug for Point`
+help: consider annotating `Point` with `#[derive(Debug)]`
+   |
+ 2 + #[derive(Debug)]
+ 3 | struct Point {
+   |
+
+error[E0277]: `Point` doesn't implement `Debug`
+  --> tests/ui/assert_needs_debug.rs:10:5
+   |
+10 |     assert_eq!(a, b);
+   |     ^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `Point`
+   |
+   = note: add `#[derive(Debug)]` to `Point` or manually `impl Debug for Point`
+help: consider annotating `Point` with `#[derive(Debug)]`
+   |
+ 2 + #[derive(Debug)]
+ 3 | struct Point {
+   |

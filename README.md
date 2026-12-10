@@ -172,6 +172,20 @@ Lumen's first version, built in three stages. Run them from the repository root.
 `ch11/lab` is a separate workspace (excluded from the top-level one), so run its
 commands from inside that folder: `cargo test`, `cargo doc --open`.
 
+## Chapter 12: Testing and Tooling
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch12/unit` | Unit tests: assertions, `should_panic`, `Result` tests, ignored tests | `cargo test -p ch12-unit` |
+| `ch12/integration` | Integration tests in `tests/`, with a shared helper module | `cargo test -p ch12-integration` |
+| `ch12/properties` | Property tests with proptest, and a bug that only a good generator finds | `cargo test -p ch12-properties` (add `-- --ignored` to see it fail) |
+| `ch12/benchmarks` | A criterion benchmark: linear against binary search | `cargo bench -p ch12-benchmarks` |
+| `ch12/compile-fail` | `assert_eq!` on types without `Debug` or `PartialEq` | `cargo test -p ch12-compile-fail` |
+| `ch12/exercises` | Exercise solutions | `cargo test -p ch12-exercises` |
+| `ch12/lab` | Lab 12: Lumen 0.3.0 with public-interface tests, property tests, a benchmark and a CI workflow | `cd ch12/lab && cargo test && cargo bench` |
+
+`ch12/lab` is a separate workspace, like `ch11/lab`.
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.
