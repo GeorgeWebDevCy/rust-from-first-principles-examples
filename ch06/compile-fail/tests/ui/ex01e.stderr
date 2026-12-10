@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable
+ --> tests/ui/ex01e.rs:5:13
+  |
+3 |     for x in &v {
+  |              --
+  |              |
+  |              immutable borrow occurs here
+  |              immutable borrow later used here
+4 |         if *x > 1 {
+5 |             v.push(*x);
+  |             ^^^^^^^^^^ mutable borrow occurs here

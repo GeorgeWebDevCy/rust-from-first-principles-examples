@@ -1,0 +1,11 @@
+error[E0502]: cannot borrow `words` as mutable because it is also borrowed as immutable
+ --> tests/ui/modify_while_iterating.rs:5:13
+  |
+3 |     for word in &words {
+  |                 ------
+  |                 |
+  |                 immutable borrow occurs here
+  |                 immutable borrow later used here
+4 |         if word.len() > 3 {
+5 |             words.push(format!("{word}!"));
+  |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here

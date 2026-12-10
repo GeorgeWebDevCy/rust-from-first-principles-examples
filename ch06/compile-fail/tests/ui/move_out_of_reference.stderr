@@ -1,0 +1,11 @@
+error[E0507]: cannot move out of `*first` which is behind a shared reference
+ --> tests/ui/move_out_of_reference.rs:3:5
+  |
+3 |     *first
+  |     ^^^^^^ move occurs because `*first` has type `String`, which does not implement the `Copy` trait
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 -     *first
+3 +     first.clone()
+  |

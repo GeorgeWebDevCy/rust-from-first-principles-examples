@@ -97,6 +97,18 @@ Lumen's first version, built in three stages. Run them from the repository root.
 | `ch05/exercises` | Exercise solutions, including the drop-order quiz | `cargo run -p ch05-exercises --bin drop_quiz` |
 | `ch05/lab` | Lab 5: the ownership workbook, checked with trybuild | `cargo test -p ch05-workbook` |
 
+## Chapter 6: References and Borrowing
+
+| Package | What it shows | Run |
+|---|---|---|
+| `ch06/shared` | Shared references, dereferencing, deref coercion | `cargo run -p ch06-shared` |
+| `ch06/mutable` | Mutable references, borrow lengths, reborrowing | `cargo run -p ch06-mutable` |
+| `ch06/loops` | Borrowing in `for` loops, collecting changes, `retain`, `iter_mut` | `cargo run -p ch06-loops` |
+| `ch06/compile-fail` | E0499, E0502, E0594, E0596, E0507, plus Exercise 1's fragments | `cargo test -p ch06-compile-fail` |
+| `ch06/exercises` | Exercise solutions | `cargo test -p ch06-exercises` |
+| `ch06/lab-start` | Lab 6 starting point: Lumen with sixteen unnecessary copies | `cargo run -p lumen-cloned -- ch02/sample.txt` |
+| `ch06/lab` | Lab 6 solution: the same Lumen, borrowing instead | `cargo run -p lumen-borrowed -- ch02/sample.txt ch02/second.txt` |
+
 ## Licence
 
 The code is MIT licensed (see `LICENSE`). The book's text is not part of this repository.

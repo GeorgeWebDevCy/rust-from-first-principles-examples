@@ -1,0 +1,11 @@
+error[E0499]: cannot borrow `values[_]` as mutable more than once at a time
+ --> tests/ui/ex05_two_elements.rs:4:19
+  |
+3 |     let first = &mut values[0];
+  |                 -------------- first mutable borrow occurs here
+4 |     let largest = &mut values[1];
+  |                   ^^^^^^^^^^^^^^ second mutable borrow occurs here
+5 |     std::mem::swap(first, largest);
+  |                    ----- first borrow later used here
+  |
+  = help: use `.split_at_mut(position)` to obtain two mutable non-overlapping sub-slices

@@ -1,0 +1,10 @@
+error[E0594]: cannot assign to `*count`, which is behind a `&` reference
+ --> tests/ui/assign_through_shared.rs:2:5
+  |
+2 |     *count = 0;
+  |     ^^^^^^^^^^ `count` is a `&` reference, so it cannot be written to
+  |
+help: consider changing this to be a mutable reference
+  |
+1 | fn reset(count: &mut i32) {
+  |                  +++

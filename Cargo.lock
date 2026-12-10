@@ -183,6 +183,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch06-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch06-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch06-loops"
+version = "0.1.0"
+
+[[package]]
+name = "ch06-mutable"
+version = "0.1.0"
+
+[[package]]
+name = "ch06-shared"
+version = "0.1.0"
+
+[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -288,6 +311,20 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "lumen"
+version = "0.1.0"
+dependencies = [
+ "clap",
+]
+
+[[package]]
+name = "lumen-borrowed"
+version = "0.1.0"
+dependencies = [
+ "clap",
+]
+
+[[package]]
+name = "lumen-cloned"
 version = "0.1.0"
 dependencies = [
  "clap",

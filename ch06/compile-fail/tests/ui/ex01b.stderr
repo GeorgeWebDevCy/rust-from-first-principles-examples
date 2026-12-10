@@ -1,0 +1,9 @@
+error[E0502]: cannot borrow `v` as immutable because it is also borrowed as mutable
+ --> tests/ui/ex01b.rs:4:13
+  |
+3 |     let a = &mut v;
+  |             ------ mutable borrow occurs here
+4 |     let b = &v;
+  |             ^^ immutable borrow occurs here
+5 |     a.push(4);
+  |     - mutable borrow later used here
