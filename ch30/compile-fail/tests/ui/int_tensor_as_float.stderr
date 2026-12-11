@@ -1,0 +1,15 @@
+error[E0308]: mismatched types
+ --> tests/ui/int_tensor_as_float.rs:8:28
+  |
+8 |     println!("{}", sigmoid(labels));
+  |                    ------- ^^^^^^ expected `Tensor<_>`, found `Tensor<1, Int>`
+  |                    |
+  |                    arguments to this function are incorrect
+  |
+  = note: expected struct `burn::Tensor<_, burn::tensor::Float>`
+             found struct `burn::Tensor<1, burn::tensor::Int>`
+note: function defined here
+ --> $CARGO/burn-tensor-$VERSION/src/tensor/activation/base.rs
+  |
+  | pub fn sigmoid<const D: usize>(tensor: Tensor<D>) -> Tensor<D> {
+  |        ^^^^^^^

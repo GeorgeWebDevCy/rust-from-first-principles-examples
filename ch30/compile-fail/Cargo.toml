@@ -1,0 +1,15 @@
+[package]
+name = "ch30-compile-fail"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+burn = { version = "0.22", features = ["flex", "autodiff"] }
+linfa = "0.9"
+linfa-linear = "0.9"
+ndarray = "0.16"
+
+[dev-dependencies]
+trybuild = "1"

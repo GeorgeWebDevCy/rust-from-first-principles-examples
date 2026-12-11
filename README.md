@@ -343,8 +343,16 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch29/compile-fail` | An `Array2` built from one dimension, a float array times an integer array, an array moved by `+` | `cargo test -p ch29-compile-fail` |
 | `ch29/exercises` | Exercise solutions (column statistics, standardising, a running variance, moving averages, a cosine matrix, power iteration) | `cargo test -p ch29-exercises` |
 | `ch29/lab` | Lab 29: Lumen 0.20.0 adds `lumen-stats`, a Polars table of documents, a folder summary and the most similar pairs by one ndarray matrix product, written by `lumen --stats FILE` | `cd ch29/lab && cargo run -p lumen-cli -- fog library --stats stats.csv` |
+| `ch30/linear` | linfa: a linear regression on seeded data, a shuffled train/test split, mean absolute error and R² | `cargo run -p ch30-linear` |
+| `ch30/clusters` | linfa: k-means clustering, inertia for k = 1 to 5, centroids and new points assigned | `cargo run -p ch30-clusters` |
+| `ch30/classify` | linfa: logistic regression, a confusion matrix, accuracy, precision, recall, F1 and probabilities | `cargo run -p ch30-classify` |
+| `ch30/tensors` | Burn 0.22 on the flex CPU backend: tensors, automatic differentiation and gradient descent | `cargo run -p ch30-tensors` |
+| `ch30/network` | Burn: a two-layer network learns a circular boundary, then is saved to a burnpack file and loaded | `cargo run -p ch30-network` |
+| `ch30/compile-fail` | `fit` without linfa's `Fit` trait, a tensor of the wrong rank, an integer tensor where floats are needed | `cargo test -p ch30-compile-fail` |
+| `ch30/exercises` | Exercise solutions (accuracy, a confusion matrix, a seeded split, k folds, gradient descent and k-means by hand) | `cargo test -p ch30-exercises` |
+| `ch30/lab` | Lab 30: Lumen 0.21.0 adds `lumen-classify`, multinomial naive Bayes trained on `topics/`, cross-validated, saved as JSON, used by `lumen --classify` | `cd ch30/lab && cargo run -p lumen-cli -- fog library --classify topics` |
 
-`ch17/lab` to `ch29/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch29/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+`ch17/lab` to `ch30/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch30/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
 
 ## Licence
 

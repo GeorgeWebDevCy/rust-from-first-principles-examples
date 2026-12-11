@@ -1,0 +1,21 @@
+error[E0599]: no method named `fit` found for struct `LinearRegression` in the current scope
+ --> tests/ui/fit_without_trait.rs:8:45
+  |
+8 |     let model = LinearRegression::default().fit(&data).unwrap();
+  |                                             ^^^
+  |
+ ::: $CARGO/linfa-$VERSION/src/traits.rs
+  |
+  |     fn fit(&self, dataset: &DatasetBase<R, T>) -> Result<Self::Object, E>;
+  |        --- the method is available for `LinearRegression` here
+  |
+  = help: items from traits can only be used if the trait is in scope
+help: trait `Fit` which provides `fit` is implemented but not in scope; perhaps you want to import it
+  |
+2 + use linfa::prelude::Fit;
+  |
+help: there is a method `fmt` with a similar name
+  |
+8 -     let model = LinearRegression::default().fit(&data).unwrap();
+8 +     let model = LinearRegression::default().fmt(&data).unwrap();
+  |

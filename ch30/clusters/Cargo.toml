@@ -1,0 +1,12 @@
+[package]
+name = "ch30-clusters"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+linfa = "0.9"
+linfa-clustering = "0.9"
+ndarray = "0.16"
+rand = "0.8"

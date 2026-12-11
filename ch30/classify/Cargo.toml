@@ -1,0 +1,12 @@
+[package]
+name = "ch30-classify"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+linfa = "0.9"
+linfa-logistic = "0.9"
+ndarray = "0.16"
+rand = "0.8"

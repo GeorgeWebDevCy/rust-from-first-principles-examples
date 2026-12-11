@@ -1,0 +1,10 @@
+[package]
+name = "ch30-network"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+burn = { version = "0.22", features = ["flex", "autodiff"] }
+rand = "0.8"
