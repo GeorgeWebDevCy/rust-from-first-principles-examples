@@ -1,0 +1,9 @@
+[package]
+name = "ch29-frames"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+polars = { version = "0.55", features = ["lazy", "csv", "parquet", "strings", "dtype-date", "temporal"] }

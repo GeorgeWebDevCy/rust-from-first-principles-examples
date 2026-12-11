@@ -336,8 +336,15 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch28/compile-fail` | `GlobalAlloc` without `unsafe impl`, two global allocators, a vector moved in a loop | `cargo test -p ch28-compile-fail` |
 | `ch28/exercises` | Exercise solutions, with allocation counts checked by a per-thread counting allocator | `cargo test -p ch28-exercises` |
 | `ch28/lab` | Lab 28: Lumen 0.19.0 tokenizes in linear time, allocates per term instead of per word, uses FxHash, and records each change in `PERFORMANCE.md` | `cd ch28/lab && cargo bench -p lumen-core` |
+| `ch29/arrays` | ndarray: making arrays, views and slices, arithmetic with broadcasting, reductions along an axis, `Zip`, matrix products, a slice viewed as an array | `cargo run -p ch29-arrays` |
+| `ch29/precision` | Floating-point rounding, sums that drift (Kahan), cancellation in variance (two passes, Welford), tolerances, rounding modes, NaN and `total_cmp` | `cargo run -p ch29-precision` |
+| `ch29/linalg` | Gaussian elimination with partial pivoting, least squares by the normal equations, and digits lost to badly scaled data | `cargo run -p ch29-linalg` |
+| `ch29/frames` | Polars: a messy CSV cleaned by a lazy query, grouped, joined with another table, and saved as Parquet | `cargo run -p ch29-frames` |
+| `ch29/compile-fail` | An `Array2` built from one dimension, a float array times an integer array, an array moved by `+` | `cargo test -p ch29-compile-fail` |
+| `ch29/exercises` | Exercise solutions (column statistics, standardising, a running variance, moving averages, a cosine matrix, power iteration) | `cargo test -p ch29-exercises` |
+| `ch29/lab` | Lab 29: Lumen 0.20.0 adds `lumen-stats`, a Polars table of documents, a folder summary and the most similar pairs by one ndarray matrix product, written by `lumen --stats FILE` | `cd ch29/lab && cargo run -p lumen-cli -- fog library --stats stats.csv` |
 
-`ch17/lab` to `ch28/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` and `ch28/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+`ch17/lab` to `ch29/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch29/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
 
 ## Licence
 

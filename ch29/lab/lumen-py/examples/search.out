@@ -1,0 +1,6 @@
+lumen 0.20.0: Index(5 documents, 37 terms)
+'fog AND harbour':
+   3.0  library/coast/harbour.txt  (Fog over the harbour. The ferry waits at the pier until the fog lifts.)
+'lamp OR gulls':
+   1.0  library/coast/lighthouse/keeper.md  (# The keeper)
+'fog AND': bad query: the query ends too early

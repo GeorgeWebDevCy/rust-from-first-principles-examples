@@ -1,0 +1,20 @@
+# Lumen's search core as a Python package, built with maturin. This crate is its
+# own workspace so that `cargo test` in the lab doesn't need Python.
+[package]
+name = "lumen-py"
+version = "0.20.0"
+edition = "2024"
+rust-version = "1.96"
+license = "MIT"
+publish = false
+
+[lib]
+# Python imports the module as `lumen`, so the library carries that name.
+name = "lumen"
+crate-type = ["cdylib"]
+
+[dependencies]
+lumen-core = { path = "../lumen-core" }
+pyo3 = "0.30"
+
+[workspace]

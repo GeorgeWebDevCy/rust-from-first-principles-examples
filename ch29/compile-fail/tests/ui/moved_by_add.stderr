@@ -1,0 +1,17 @@
+error[E0382]: borrow of moved value: `a`
+ --> tests/ui/moved_by_add.rs:8:36
+  |
+5 |     let a = array![1.0, 2.0, 3.0];
+  |         - move occurs because `a` has type `ArrayBase<OwnedRepr<f64>, Dim<[usize; 1]>, f64>`, which does not implement the `Copy` trait
+6 |     let b = array![10.0, 20.0, 30.0];
+7 |     let sum = a + &b;
+  |               ------ `a` moved due to usage in operator
+8 |     println!("{sum} is the sum of {a} and {b}");
+  |                                    ^ value borrowed here after move
+  |
+note: calling this operator moves the left-hand side
+ --> $RUST/core/src/ops/arith.rs
+help: consider cloning the value if the performance cost is acceptable
+  |
+7 |     let sum = a.clone() + &b;
+  |                ++++++++

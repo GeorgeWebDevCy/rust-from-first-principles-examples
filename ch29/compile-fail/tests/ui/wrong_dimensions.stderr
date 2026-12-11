@@ -1,0 +1,9 @@
+error[E0308]: mismatched types
+ --> tests/ui/wrong_dimensions.rs:5:29
+  |
+5 |     let grid: Array2<f64> = array![1.0, 2.0, 3.0];
+  |                             ^^^^^^^^^^^^^^^^^^^^^ expected an array with a size of 2, found one with a size of 1
+  |
+  = note: expected struct `ArrayBase<OwnedRepr<f64>, Dim<[usize; 2]>, f64>`
+             found struct `ArrayBase<OwnedRepr<{float}>, Dim<[usize; 1]>, {float}>`
+  = note: this error originates in the macro `array` (in Nightly builds, run with -Z macro-backtrace for more info)

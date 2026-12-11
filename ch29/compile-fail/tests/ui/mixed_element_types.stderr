@@ -1,0 +1,15 @@
+error[E0277]: cannot multiply `ArrayBase<OwnedRepr<{float}>, Dim<[usize; 1]>, {float}>` by `ArrayBase<OwnedRepr<{integer}>, Dim<[usize; 1]>, {integer}>`
+ --> tests/ui/mixed_element_types.rs:7:28
+  |
+7 |     println!("{}", heights * counts);
+  |                            ^ no implementation for `ArrayBase<OwnedRepr<{float}>, Dim<[usize; 1]>, {float}> * ArrayBase<OwnedRepr<{integer}>, Dim<[usize; 1]>, {integer}>`
+  |
+  = help: the trait `Mul<ArrayBase<OwnedRepr<{integer}>, Dim<[usize; 1]>, {integer}>>` is not implemented for `ArrayBase<OwnedRepr<{float}>, Dim<[usize; 1]>, {float}>`
+  = help: the following other types implement trait `Mul<Rhs>`:
+            `&ArrayBase<S, D, A>` implements `Mul<&ArrayBase<S2, E, B>>`
+            `&ArrayBase<S, D, A>` implements `Mul<ArrayBase<S2, E, B>>`
+            `&ArrayBase<S, D, A>` implements `Mul<B>`
+            `ArrayBase<S, D, A>` implements `Mul<&ArrayBase<S2, E, B>>`
+            `ArrayBase<S, D, A>` implements `Mul<&ArrayRef<B, E>>`
+            `ArrayBase<S, D, A>` implements `Mul<ArrayBase<S2, E, B>>`
+            `ArrayBase<S, D, A>` implements `Mul<B>`
