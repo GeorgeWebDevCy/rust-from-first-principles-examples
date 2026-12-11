@@ -1,0 +1,17 @@
+error[E0373]: closure may outlive the current function, but it borrows `words`, which is owned by the current function
+ --> tests/ui/borrow_into_spawn.rs:6:32
+  |
+6 |     let handle = thread::spawn(|| println!("{words:?}"));
+  |                                ^^            ----- `words` is borrowed here
+  |                                |
+  |                                may outlive borrowed value `words`
+  |
+note: function requires argument type to outlive `'static`
+ --> tests/ui/borrow_into_spawn.rs:6:18
+  |
+6 |     let handle = thread::spawn(|| println!("{words:?}"));
+  |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: to force the closure to take ownership of `words` (and any other referenced variables), use the `move` keyword
+  |
+6 |     let handle = thread::spawn(move || println!("{words:?}"));
+  |                                ++++

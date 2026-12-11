@@ -1,0 +1,12 @@
+error[E0599]: no method named `push` found for struct `std::sync::Mutex<T>` in the current scope
+ --> tests/ui/mutex_without_lock.rs:6:13
+  |
+6 |     numbers.push(4);
+  |             ^^^^ method not found in `std::sync::Mutex<Vec<{integer}>>`
+  |
+note: the method `push` exists on the type `Vec<{integer}>`
+ --> $RUST/alloc/src/vec/mod.rs
+help: use `.lock().unwrap()` to borrow the `Vec<{integer}>`, blocking the current thread until it can be acquired
+  |
+6 |     numbers.lock().unwrap().push(4);
+  |            ++++++++++++++++

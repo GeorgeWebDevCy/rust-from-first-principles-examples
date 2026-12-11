@@ -1,0 +1,18 @@
+error[E0499]: cannot borrow `count` as mutable more than once at a time
+ --> tests/ui/two_threads_one_counter.rs:8:17
+  |
+6 |     thread::scope(|s| {
+  |                    - has type `&'1 Scope<'1, '_>`
+7 |         s.spawn(|| count += 1);
+  |         ----------------------
+  |         |       |  |
+  |         |       |  first borrow occurs due to use of `count` in closure
+  |         |       first mutable borrow occurs here
+  |         argument requires that `count` is borrowed for `'1`
+8 |         s.spawn(|| count += 1);
+  |                 ^^ ----- second borrow occurs due to use of `count` in closure
+  |                 |
+  |                 second mutable borrow occurs here
+  |
+note: requirement that the value outlives `'1` introduced here
+ --> $RUST/std/src/thread/scoped.rs

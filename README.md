@@ -288,8 +288,17 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch21/compile-fail` | A recursive type without a `Box`, changing a value in an `Rc`, `Cell::get` on a `String`, a reference out of a `RefCell`, a `Weak` used as a reference | `cargo test -p ch21-compile-fail` |
 | `ch21/exercises` | Exercise solutions | `cargo test -p ch21-exercises` |
 | `ch21/lab` | Lab 21: Lumen 0.12.0 with a `folders` output format that groups matches into an arena tree of folders | `cd ch21/lab && cargo run -p lumen-cli -- fog library --format folders` |
+| `ch22/spawn` | `spawn` and `join`, `move`, panics in threads, scoped threads borrowing local data | `cargo run -p ch22-spawn` |
+| `ch22/sharing` | `Arc`, `Arc<Mutex<T>>` word counts, poisoning, `RwLock` | `cargo run -p ch22-sharing` |
+| `ch22/atomics` | `fetch_add` and `fetch_max`, a stop flag with `Release`/`Acquire`, `OnceLock`, `LazyLock` | `cargo run -p ch22-atomics` |
+| `ch22/channels` | `mpsc` producers, a bounded `sync_channel`, a pipeline, closed channels | `cargo run -p ch22-channels` |
+| `ch22/parallel` | rayon: `par_iter`, ordered `collect`, `fold`/`reduce`, `join`, `par_sort_unstable` | `cargo run -p ch22-parallel` |
+| `ch22/benchmarks` | Counting primes on one thread, on scoped threads with equal ranges, and with rayon | `cargo bench -p ch22-benchmarks` |
+| `ch22/compile-fail` | Borrowing into `spawn`, two threads changing one counter, an `Rc` sent to a thread, an `Arc<RefCell>` shared, a `Mutex` used without `lock` | `cargo test -p ch22-compile-fail` |
+| `ch22/exercises` | Exercise solutions | `cargo test -p ch22-exercises` |
+| `ch22/lab` | Lab 22: Lumen 0.13.0 reads and tokenizes files on several threads (`--jobs`), building exactly the same index | `cd ch22/lab && cargo bench -p lumen-core --bench search -- "index 200"` |
 
-`ch17/lab` to `ch21/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch22/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

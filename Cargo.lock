@@ -810,6 +810,51 @@ name = "ch21-trees"
 version = "0.1.0"
 
 [[package]]
+name = "ch22-atomics"
+version = "0.1.0"
+
+[[package]]
+name = "ch22-benchmarks"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+ "rayon",
+]
+
+[[package]]
+name = "ch22-channels"
+version = "0.1.0"
+
+[[package]]
+name = "ch22-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch22-exercises"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+]
+
+[[package]]
+name = "ch22-parallel"
+version = "0.1.0"
+dependencies = [
+ "rayon",
+]
+
+[[package]]
+name = "ch22-sharing"
+version = "0.1.0"
+
+[[package]]
+name = "ch22-spawn"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
