@@ -1,0 +1,10 @@
+error[E0596]: cannot borrow `*model` as mutable, as it is behind a `&` reference
+ --> tests/ui/forward_needs_mut.rs:7:5
+  |
+7 |     model.forward(input, 0)
+  |     ^^^^^ `model` is a `&` reference, so it cannot be borrowed as mutable
+  |
+help: consider changing this to be a mutable reference
+  |
+6 | fn next_logits(model: &mut ModelWeights, input: &Tensor) -> Result<Tensor> {
+  |                        +++

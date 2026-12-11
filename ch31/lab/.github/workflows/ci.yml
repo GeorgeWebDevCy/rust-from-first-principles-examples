@@ -1,0 +1,49 @@
+# Continuous integration for Lumen: every push and pull request is formatted,
+# linted, tested and documented on three operating systems, and the Python
+# package is built and tested on one.
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Lints
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --workspace
+      - name: Documentation
+        run: cargo doc --workspace --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+  python:
+    # Lab 27's Python package: built with maturin into a virtual environment, then
+    # tested with pytest. One system is enough to show the bindings work.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
+      - name: Build and test lumen-py
+        working-directory: lumen-py
+        run: |
+          python -m venv .venv
+          . .venv/bin/activate
+          pip install "maturin>=1.9.4,<2" pytest
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          maturin develop
+          pytest -q tests

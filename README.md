@@ -351,8 +351,19 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch30/compile-fail` | `fit` without linfa's `Fit` trait, a tensor of the wrong rank, an integer tensor where floats are needed | `cargo test -p ch30-compile-fail` |
 | `ch30/exercises` | Exercise solutions (accuracy, a confusion matrix, a seeded split, k folds, gradient descent and k-means by hand) | `cargo test -p ch30-exercises` |
 | `ch30/lab` | Lab 30: Lumen 0.21.0 adds `lumen-classify`, multinomial naive Bayes trained on `topics/`, cross-validated, saved as JSON, used by `lumen --classify` | `cd ch30/lab && cargo run -p lumen-cli -- fog library --classify topics` |
+| `ch31/attention` | Candle: scaled dot-product attention on four tokens, with and without a causal mask | `cargo run -p ch31-attention` |
+| `ch31/sampling` | Temperature, and argmax, top-k and top-p sampling with candle-transformers' `LogitsProcessor` (seeded) | `cargo run -p ch31-sampling` |
+| `ch31/tokenize` | Training a small BPE tokenizer with `tokenizers`, then encoding and decoding | `cargo run -p ch31-tokenize` |
+| `ch31/gguf` | Reading a GGUF model file's settings and tensor directory without loading its weights | `cargo run --release -p ch31-gguf -- MODEL.gguf` |
+| `ch31/generate` | Qwen2.5-0.5B-Instruct (GGUF, quantised) on the CPU: chat prompt, key-value cache, streaming, tokens per second. **Downloads about 500 MB on first run** | `cargo run --release -p ch31-generate` |
+| `ch31/embed` | all-MiniLM-L6-v2 sentence embeddings with Candle's BERT: mean pooling and a cosine similarity matrix. **Downloads about 90 MB on first run** | `cargo run --release -p ch31-embed` |
+| `ch31/compile-fail` | `?` from a `Send + Sync` boxed error into `Box<dyn Error>`, an encoding used without handling its `Result`, `forward` through a `&` reference | `cargo test -p ch31-compile-fail` |
+| `ch31/exercises` | Exercise solutions (softmax with temperature, top-p, mean pooling, attention, nearest vectors, key-value cache size) | `cargo test -p ch31-exercises` |
+| `ch31/lab` | Lab 31: Lumen 0.22.0 adds `lumen-embed`, an `Embedder` trait with a hashing embedder and MiniLM behind the `minilm` feature, and `lumen --meaning` | `cd ch31/lab && cargo run -p lumen-cli -- "ships OR mill" library --meaning "vessels sailing past in the dark"` |
 
-`ch17/lab` to `ch30/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch30/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+`ch17/lab` to `ch31/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch31/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+
+`ch31/generate`, `ch31/embed` and Lab 31's `minilm` feature download open-weight models from the Hugging Face Hub into its usual cache the first time they run (the models are under the Apache 2.0 licence). Nothing downloads during `cargo build` or `cargo test`, and CI runs neither program: it only lints the `minilm` feature.
 
 ## Licence
 

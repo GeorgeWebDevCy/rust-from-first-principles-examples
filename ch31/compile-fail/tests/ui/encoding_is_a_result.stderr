@@ -1,0 +1,15 @@
+error[E0599]: no method named `get_ids` found for enum `Result<T, E>` in the current scope
+ --> tests/ui/encoding_is_a_result.rs:5:35
+  |
+5 |     tokenizer.encode(text, false).get_ids().to_vec()
+  |                                   ^^^^^^^ method not found in `Result<Encoding, Box<(dyn std::error::Error + Send + Sync + 'static)>>`
+  |
+note: the method `get_ids` exists on the type `Encoding`
+ --> $CARGO/tokenizers-$VERSION/src/tokenizer/encoding.rs
+  |
+  |     pub fn get_ids(&self) -> &[u32] {
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: consider using `Result::expect` to unwrap the `Encoding` value, panicking if the value is a `Result::Err`
+  |
+5 |     tokenizer.encode(text, false).expect("REASON").get_ids().to_vec()
+  |                                  +++++++++++++++++
