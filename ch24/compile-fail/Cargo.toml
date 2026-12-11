@@ -1,0 +1,13 @@
+[package]
+name = "ch24-compile-fail"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+
+[dev-dependencies]
+trybuild = "1"

@@ -304,8 +304,14 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch23/compile-fail` | A future used without `.await`, `.await` outside async code, an `Rc` or `MutexGuard` held across `.await` in a spawned task, a recursive `async fn` | `cargo test -p ch23-compile-fail` |
 | `ch23/exercises` | Exercise solutions | `cargo test -p ch23-exercises` |
 | `ch23/lab` | Lab 23: Lumen 0.14.0 adds `lumen-serve`, which answers queries over TCP, a task per connection, with graceful shutdown | `cd ch23/lab && cargo run -p lumen-server -- data library` |
+| `ch24/http` | An HTTP server and client written by hand over tokio's TCP, to show what HTTP is | `cargo run -p ch24-http` |
+| `ch24/api` | A JSON API with axum: routes, `State`, `Path`, `Query` and `Json` extractors, an error type, requests sent in-process with `oneshot` | `cargo run -p ch24-api` |
+| `ch24/served` | Serving with `axum::serve`, `tracing` logs, a `from_fn` middleware, graceful shutdown, a reqwest client | `cargo run -p ch24-served` |
+| `ch24/compile-fail` | Handlers axum rejects: the body extractor not last (with and without `debug_handler`), a query type that isn't `Deserialize`, a return type that isn't a response, an `Rc` held across `.await` | `cargo test -p ch24-compile-fail` |
+| `ch24/exercises` | Exercise solutions | `cargo test -p ch24-exercises` |
+| `ch24/lab` | Lab 24: Lumen 0.15.0's `lumen-serve` speaks HTTP by default: `/search`, `/documents/{id}` and `/health` as JSON, request logs, graceful shutdown; `--protocol lines` keeps Lab 23's protocol | `cd ch24/lab && cargo run -p lumen-server -- data library` |
 
-`ch17/lab` to `ch23/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch24/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

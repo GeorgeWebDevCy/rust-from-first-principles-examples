@@ -1,0 +1,53 @@
+error[E0277]: the trait bound `Filter: serde::Deserialize<'de>` is not satisfied
+  --> tests/ui/query_not_deserialize.rs:11:30
+   |
+11 | async fn list(Query(filter): Query<Filter>) -> String {
+   |                              ^^^^^ unsatisfied trait bound
+   |
+help: the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `Filter`
+  --> tests/ui/query_not_deserialize.rs:6:1
+   |
+ 6 | struct Filter {
+   | ^^^^^^^^^^^^^
+   = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `Filter` type
+   = note: for types from other crates check whether the crate offers a `serde` feature flag
+   = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+             &'a [u8]
+             &'a serde_json::raw::RawValue
+             &'a std::path::Path
+             &'a str
+             ()
+             (T,)
+             (T0, T1)
+             (T0, T1, T2)
+           and $N others
+   = note: required for `Filter` to implement `serde_core::de::DeserializeOwned`
+   = note: required for `Query<Filter>` to implement `FromRequestParts<()>`
+   = note: required for `Query<Filter>` to implement `FromRequest<(), axum_core::extract::private::ViaParts>`
+note: required by a bound in `__axum_macros_check_list_0_from_request_check`
+  --> tests/ui/query_not_deserialize.rs:11:30
+   |
+11 | async fn list(Query(filter): Query<Filter>) -> String {
+   |                              ^^^^^ required by this bound in `__axum_macros_check_list_0_from_request_check`
+
+error[E0277]: the trait bound `fn(Query<Filter>) -> impl Future<Output = String> {list}: Handler<_, _>` is not satisfied
+  --> tests/ui/query_not_deserialize.rs:16:53
+   |
+16 |     let _app: Router = Router::new().route("/", get(list));
+   |                                                 --- ^^^^ the trait `Handler<_, _>` is not implemented for fn item `fn(Query<Filter>) -> impl Future<Output = String> {list}`
+   |                                                 |
+   |                                                 required by a bound introduced by this call
+   |
+   = note: Consider using `#[axum::debug_handler]` to improve the error message
+note: required by a bound in `axum::routing::get`
+  --> $CARGO/axum-$VERSION/src/routing/method_routing.rs
+   |
+   |             H: Handler<T, S>,
+   |                ^^^^^^^^^^^^^ required by this bound in `get`
+...
+   | top_level_handler_fn!(get, GET);
+   | -------------------------------
+   | |                     |
+   | |                     required by a bound in this function
+   | in this macro invocation
+   = note: this error originates in the macro `top_level_handler_fn` (in Nightly builds, run with -Z macro-backtrace for more info)
