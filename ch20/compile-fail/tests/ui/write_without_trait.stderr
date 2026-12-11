@@ -1,20 +1,15 @@
-error[E0599]: no method named `write_all` found for struct `File` in the current scope
+error[E0599]: no method named `flush` found for struct `File` in the current scope
  --> tests/ui/write_without_trait.rs:6:10
   |
-6 |     file.write_all(b"fog\n")?;
-  |          ^^^^^^^^^
+6 |     file.flush()?;
+  |          ^^^^^ method not found in `File`
   |
  --> $RUST/std/src/io/mod.rs
   |
   = note: the method is available for `File` here
   |
   = help: items from traits can only be used if the trait is in scope
-help: trait `Write` which provides `write_all` is implemented but not in scope; perhaps you want to import it
+help: trait `Write` which provides `flush` is implemented but not in scope; perhaps you want to import it
   |
 2 + use std::io::Write;
-  |
-help: there is a method `write` with a similar name
-  |
-6 -     file.write_all(b"fog\n")?;
-6 +     file.write(b"fog\n")?;
   |

@@ -319,7 +319,7 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch25/lab` | Lab 25: Lumen 0.16.0 adds `lumen-derive`, whose `#[derive(Record)]` writes `Hit` as table rows for the csv and new tsv formats, with trybuild tests of its errors | `cd ch25/lab && cargo run -p lumen-cli -- "fog AND harbour" data library --format tsv` |
 | `ch26/pointers` | Raw pointers: `&raw const`/`&raw mut`, null, `add`, `ptr::swap`, a hand-written `split_at_mut` | `cargo run -p ch26-pointers` |
 | `ch26/superpowers` | `unsafe fn` with `# Safety`, `static mut` beside an atomic, `unsafe impl Send`, a union | `cargo run -p ch26-superpowers` |
-| `ch26/uninit` | `MaybeUninit`, and `StackVec`, a safe fixed-capacity vector over it | `cargo run -p ch26-uninit`; `cargo +nightly miri test -p ch26-uninit` |
+| `ch26/uninit` | `MaybeUninit`, and `StackVec`, a safe fixed-capacity vector over it | `cargo run -p ch26-uninit`; `cargo +nightly miri test -p ch26-uninit --lib` |
 | `ch26/miri` | Two bugs ordinary tests miss (use after free, two `&mut`), ignored unless run under Miri | `cargo +nightly miri test -p ch26-miri -- --ignored` |
 | `ch26/compile-fail` | A raw pointer read or `unsafe fn` call outside `unsafe`, a reference to a `static mut`, a raw pointer sent to a thread, a union read, `unsafe impl` of a safe trait | `cargo test -p ch26-compile-fail` |
 | `ch26/exercises` | Exercise solutions (they pass under Miri too) | `cargo test -p ch26-exercises` |

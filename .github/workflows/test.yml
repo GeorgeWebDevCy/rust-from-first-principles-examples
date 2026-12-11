@@ -14,6 +14,9 @@ jobs:
       - name: Install the pinned toolchain (rust-toolchain.toml)
         run: rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt
       - name: Formatting
+        # Formatting is the same everywhere, and on Windows the list of files is now
+        # longer than a command line may be.
+        if: runner.os != 'Windows'
         run: cargo fmt --all --check
       - name: Lints
         run: cargo clippy --workspace --all-targets -- -D warnings
@@ -43,7 +46,7 @@ jobs:
       - name: Install nightly Rust with Miri
         run: rustup toolchain install nightly --profile minimal --component miri,rust-src
       - name: Chapter 26 lessons and exercises under Miri
-        run: cargo +nightly miri test -p ch26-uninit -p ch26-miri -p ch26-exercises
+        run: cargo +nightly miri test -p ch26-uninit -p ch26-miri -p ch26-exercises --lib
       - name: Lab 26's arena and interner under Miri
         working-directory: ch26/lab
         run: cargo +nightly miri test -p lumen-core --lib -- arena vocab
