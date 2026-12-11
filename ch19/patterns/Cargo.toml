@@ -1,0 +1,9 @@
+[package]
+name = "ch19-patterns"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+regex = "1"

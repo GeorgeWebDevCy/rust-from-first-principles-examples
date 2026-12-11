@@ -1,0 +1,14 @@
+error[E0308]: mismatched types
+ --> tests/ui/push_str_a_string.rs:5:19
+  |
+5 |     line.push_str(more);
+  |          -------- ^^^^ expected `&str`, found `String`
+  |          |
+  |          arguments to this method are incorrect
+  |
+note: method defined here
+ --> $RUST/alloc/src/string.rs
+help: consider borrowing here
+  |
+5 |     line.push_str(&more);
+  |                   +

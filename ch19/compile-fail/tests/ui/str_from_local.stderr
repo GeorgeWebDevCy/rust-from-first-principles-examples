@@ -1,0 +1,5 @@
+error[E0515]: cannot return reference to local variable `loud`
+ --> tests/ui/str_from_local.rs:4:5
+  |
+4 |     &loud
+  |     ^^^^^ returns a reference to data owned by the current function

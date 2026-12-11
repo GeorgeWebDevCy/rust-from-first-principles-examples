@@ -1,0 +1,17 @@
+error[E0277]: the type `str` cannot be indexed by `{integer}`
+ --> tests/ui/index_a_string.rs:4:22
+  |
+4 |     let first = word[0];
+  |                      ^ string indices are ranges of `usize`
+  |
+  = help: the trait `SliceIndex<str>` is not implemented for `{integer}`
+  = note: you can use `.chars().nth()` or `.bytes().nth()`
+          for more information, see chapter 8 in The Book: <https://doc.rust-lang.org/book/ch08-02-strings.html#indexing-into-strings>
+help: `usize` implements trait `SliceIndex<T>`
+ --> $RUST/core/src/slice/index.rs
+  |
+  = note: `SliceIndex<[T]>`
+ --> $RUST/core/src/bstr/traits.rs
+  |
+  = note: `SliceIndex<ByteStr>`
+  = note: required for `String` to implement `Index<{integer}>`

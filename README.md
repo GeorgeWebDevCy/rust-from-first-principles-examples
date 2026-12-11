@@ -262,8 +262,17 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch18/compile-fail` | A key without `Hash`, `f64` in a `BTreeSet`, a reference across `push`, two `get_mut`s, inserting while iterating | `cargo test -p ch18-compile-fail` |
 | `ch18/exercises` | Exercise solutions | `cargo test -p ch18-exercises` |
 | `ch18/lab` | Lab 18: Lumen 0.9.0 with a heap-based top k, a sorted vocabulary for `--like` and prefix search, and hints for unindexed words | `cd ch18/lab && cargo bench -p lumen-core --bench search` |
+| `ch19/utf8` | Bytes, `char`s and `char_indices`; slicing on character boundaries; `from_utf8`; raw and byte string literals | `cargo run -p ch19-utf8` |
+| `ch19/building` | `push_str`, `write!`, `+`, `join`; case changes that change length; `Cow<str>` | `cargo run -p ch19-building` |
+| `ch19/parsing` | `find`, `split`, `split_once`, `strip_prefix`, `parse`, and a settings-file parser | `cargo run -p ch19-parsing` |
+| `ch19/formatting` | Width, fill, alignment and precision; display width; `OsStr` and `Path` | `cargo run -p ch19-formatting` |
+| `ch19/patterns` | Regular expressions with the `regex` crate: captures, replacement, Unicode classes, errors | `cargo run -p ch19-patterns` |
+| `ch19/normalisation` | NFC, NFD and NFKC with `unicode-normalization`; removing accents | `cargo run -p ch19-normalisation` |
+| `ch19/compile-fail` | Indexing a string, adding two `&str`s, `push_str` with a `String`, returning a slice of a local, a string as a `char` | `cargo test -p ch19-compile-fail` |
+| `ch19/exercises` | Exercise solutions | `cargo test -p ch19-exercises` |
+| `ch19/lab` | Lab 19: Lumen 0.10.0 with Unicode word boundaries, case folding and NFC, and a `--matching` regular-expression filter | `cd ch19/lab && cargo test` |
 
-`ch17/lab` and `ch18/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab`, `ch18/lab` and `ch19/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

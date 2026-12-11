@@ -1,0 +1,14 @@
+error[E0369]: cannot add `&str` to `&str`
+ --> tests/ui/add_two_strs.rs:3:30
+  |
+3 |     let greeting = "Hello, " + "world";
+  |                    --------- ^ ------- &str
+  |                    |         |
+  |                    |         `+` cannot be used to concatenate two `&str` strings
+  |                    &str
+  |
+  = note: string concatenation requires an owned `String` on the left
+help: create an owned `String` from a string reference
+  |
+3 |     let greeting = "Hello, ".to_owned() + "world";
+  |                             +++++++++++
