@@ -1,0 +1,5 @@
+error[E0609]: no field `name` on type `std::rc::Weak<Folder>`
+  --> tests/ui/weak_is_not_a_reference.rs:13:27
+   |
+13 |     println!("{}", parent.name);
+   |                           ^^^^ unknown field

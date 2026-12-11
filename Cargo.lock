@@ -772,6 +772,44 @@ name = "ch20-streams"
 version = "0.1.0"
 
 [[package]]
+name = "ch21-arena"
+version = "0.1.0"
+
+[[package]]
+name = "ch21-benchmarks"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+]
+
+[[package]]
+name = "ch21-boxes"
+version = "0.1.0"
+
+[[package]]
+name = "ch21-cells"
+version = "0.1.0"
+
+[[package]]
+name = "ch21-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch21-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch21-shared"
+version = "0.1.0"
+
+[[package]]
+name = "ch21-trees"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

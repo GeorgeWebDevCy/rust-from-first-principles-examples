@@ -1,0 +1,337 @@
+use std::path::Path;
+use std::process::{Command, Output};
+
+/// Runs `lumen` from the workspace folder, so `data/...` paths work.
+fn lumen(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_lumen"))
+        .args(args)
+        .current_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join(".."))
+        .output()
+        .unwrap()
+}
+
+fn text(bytes: Vec<u8>) -> String {
+    String::from_utf8(bytes).unwrap()
+}
+
+#[test]
+fn searches_as_before() {
+    let output = lumen(&[
+        "fog NOT keeper",
+        "data/sample.txt",
+        "data/second.txt",
+        "data/storm.txt",
+    ]);
+    assert!(output.status.success());
+    assert_eq!(
+        text(output.stdout),
+        "query: (fog AND NOT keeper) (ranked by count)\n    1.00  data/second.txt: Morning comes. The fog lifts from the harbour and the ships go out.\n1 of 3 documents match\n"
+    );
+}
+
+const ALL: [&str; 3] = ["data/sample.txt", "data/second.txt", "data/storm.txt"];
+
+/// The paths in `lumen`'s output, in order.
+fn paths(stdout: Vec<u8>) -> Vec<String> {
+    let mut found = Vec::new();
+    for line in text(stdout).lines() {
+        if let Some(word) = line.split_whitespace().find(|w| w.starts_with("data/")) {
+            found.push(word.trim_end_matches(':').to_string());
+        }
+    }
+    found
+}
+
+#[test]
+fn stemming_finds_plurals() {
+    let plain = lumen(&[&["ship"][..], &ALL].concat());
+    assert_eq!(paths(plain.stdout), Vec::<String>::new());
+    let stemmed = lumen(&[&["ship", "--stem"][..], &ALL].concat());
+    assert_eq!(
+        paths(stemmed.stdout),
+        ["data/sample.txt", "data/second.txt", "data/storm.txt"]
+    );
+}
+
+#[test]
+fn the_ranking_can_be_chosen() {
+    let output = lumen(&[&["harbour OR ship", "--stem", "--rank", "tfidf"][..], &ALL].concat());
+    let stdout = text(output.stdout);
+    assert!(stdout.starts_with("query: (harbour OR ship) (ranked by tfidf)\n"));
+    assert!(stdout.contains("    0.18  data/second.txt"));
+    let bad = lumen(&[&["fog", "--rank", "loudest"][..], &ALL].concat());
+    assert_eq!(bad.status.code(), Some(2));
+}
+
+#[test]
+fn errors_keep_their_messages_and_exit_codes() {
+    let cases: [(&[&str], i32, &str); 3] = [
+        (
+            &["(fog", "data/sample.txt"],
+            2,
+            "lumen: bad query: a '(' is never closed\n",
+        ),
+        (
+            &["fog", "data/latin1.txt"],
+            1,
+            "lumen: cannot read data/latin1.txt: stream did not contain valid UTF-8\n",
+        ),
+        (
+            &["fog", "data/blank.txt"],
+            1,
+            "lumen: every file was empty\n",
+        ),
+    ];
+    for (args, code, message) in cases {
+        let output = lumen(args);
+        assert_eq!(output.status.code(), Some(code), "{args:?}");
+        assert_eq!(text(output.stderr), message);
+    }
+}
+
+#[test]
+fn clap_reports_usage_mistakes_with_code_2() {
+    let output = lumen(&["fog"]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(text(output.stderr).contains("<FILES>..."));
+}
+
+#[test]
+fn version_comes_from_the_workspace() {
+    let output = lumen(&["--version"]);
+    assert!(output.status.success());
+    assert_eq!(text(output.stdout), "lumen 0.12.0\n");
+}
+
+#[test]
+fn formats_are_chosen_by_name() {
+    let paths = lumen(&[&["fog", "--format", "paths"][..], &ALL].concat());
+    assert_eq!(text(paths.stdout), "data/sample.txt\ndata/second.txt\n");
+
+    let json = lumen(&[&["keeper", "--format", "json"][..], &ALL].concat());
+    assert!(text(json.stdout).starts_with(
+        "{\"query\":\"keeper\",\"ranking\":\"count\",\"searched\":3,\"hits\":[{\"path\":\"data/sample.txt\""
+    ));
+
+    let markdown = lumen(&[&["keeper", "--format", "markdown"][..], &ALL].concat());
+    assert!(text(markdown.stdout).starts_with("| Score | Document | Title |\n"));
+}
+
+#[test]
+fn an_unknown_format_lists_the_known_ones() {
+    let output = lumen(&[&["fog", "--format", "xml"][..], &ALL].concat());
+    assert_eq!(output.status.code(), Some(2));
+    assert_eq!(
+        text(output.stderr),
+        "lumen: unknown format \"xml\" (choose from text, json, csv, paths, folders, markdown)\n"
+    );
+}
+
+#[test]
+fn like_ranks_by_similarity_to_a_file() {
+    let output = lumen(&[&["harbour OR keeper", "--like", "data/storm.txt"][..], &ALL].concat());
+    let stdout = text(output.stdout);
+    assert!(stdout.starts_with("query: (harbour OR keeper) (ranked by similarity)\n"));
+    assert!(stdout.contains("    1.00  data/storm.txt"));
+    let order = lumen(
+        &[
+            &[
+                "harbour OR keeper",
+                "--like",
+                "data/storm.txt",
+                "--format",
+                "paths",
+            ][..],
+            &ALL,
+        ]
+        .concat(),
+    );
+    assert_eq!(
+        paths(order.stdout),
+        ["data/storm.txt", "data/sample.txt", "data/second.txt"]
+    );
+    let both = lumen(
+        &[
+            &["fog", "--like", "data/storm.txt", "--rank", "tfidf"][..],
+            &ALL,
+        ]
+        .concat(),
+    );
+    assert_eq!(both.status.code(), Some(2));
+    let missing = lumen(&[&["fog", "--like", "data/nowhere.txt"][..], &ALL].concat());
+    assert_eq!(missing.status.code(), Some(1));
+}
+
+#[test]
+fn pipeline_options_filter_boost_and_limit() {
+    let run = |options: &[&str]| {
+        let output = lumen(&[&["gulls OR fog", "--format", "paths"][..], options, &ALL].concat());
+        assert_eq!(output.status.code(), Some(0));
+        paths(output.stdout)
+    };
+    assert_eq!(run(&[]), ["data/sample.txt", "data/second.txt"]);
+    assert_eq!(
+        run(&["--boost-title", "4"]),
+        ["data/second.txt", "data/sample.txt"]
+    );
+    assert_eq!(run(&["--min-words", "20"]), ["data/sample.txt"]);
+    assert_eq!(run(&["--max-words", "20"]), ["data/second.txt"]);
+    assert_eq!(run(&["--in", "second"]), ["data/second.txt"]);
+    assert_eq!(run(&["--top", "1"]), ["data/sample.txt"]);
+    assert_eq!(run(&["--top", "0"]), Vec::<String>::new());
+
+    let bad = lumen(&[&["fog", "--boost-title", "-1"][..], &ALL].concat());
+    assert_eq!(bad.status.code(), Some(2));
+}
+
+#[test]
+fn misspelt_words_get_hints() {
+    let output = lumen(&[&["harbor AND gull"][..], &ALL].concat());
+    assert!(output.status.success());
+    assert!(text(output.stdout).ends_with("0 of 3 documents match\n"));
+    assert_eq!(
+        text(output.stderr),
+        "hint: \"harbor\" is not indexed; try harbour\n\
+         hint: \"gull\" is not indexed; try gulls\n"
+    );
+}
+
+#[test]
+fn hints_never_reach_standard_output() {
+    let output = lumen(&[&["harbor", "--format", "json"][..], &ALL].concat());
+    assert!(text(output.stdout).starts_with('{'));
+    assert!(text(output.stderr).starts_with("hint: "));
+}
+
+#[test]
+fn the_limit_keeps_the_best() {
+    let all = lumen(&[&["the", "--boost-title", "2"][..], &ALL].concat());
+    let top = lumen(&[&["the", "--boost-title", "2", "--top", "2"][..], &ALL].concat());
+    assert_eq!(paths(top.stdout), paths(all.stdout)[..2]);
+}
+
+#[test]
+fn unicode_words_match_however_they_are_written() {
+    // The file spells "café" with a combining accent, and "Straße" with "ß".
+    for query in [
+        "CAFÉ",
+        "strasse",
+        "STRASSE",
+        "Οδυσσεας",
+        "οδυσσεασ",
+        "λιμάνι OR λιμανι",
+    ] {
+        let output = lumen(&[query, "data/unicode.txt"]);
+        assert_eq!(paths(output.stdout), ["data/unicode.txt"], "{query}");
+    }
+}
+
+#[test]
+fn documents_can_be_filtered_by_a_pattern() {
+    let output = lumen(&[&["fog", "--matching", r"keeper|st(orm|ar)"][..], &ALL].concat());
+    assert_eq!(paths(output.stdout), ["data/sample.txt"]);
+}
+
+#[test]
+fn a_bad_pattern_is_a_usage_error() {
+    let output = lumen(&[&["fog", "--matching", "(fog"][..], &ALL].concat());
+    assert_eq!(output.status.code(), Some(2));
+    let stderr = text(output.stderr);
+    assert!(
+        stderr.contains("invalid value '(fog' for '--matching <PATTERN>'"),
+        "{stderr}"
+    );
+    assert!(stderr.contains("unclosed group"), "{stderr}");
+}
+
+#[test]
+fn folders_are_searched_and_non_utf8_files_in_them_skipped() {
+    let output = lumen(&["fog", "data"]);
+    assert!(output.status.success());
+    assert_eq!(paths(output.stdout), ["data/sample.txt", "data/second.txt"]);
+    assert_eq!(
+        text(output.stderr),
+        "lumen: skipped data/latin1.txt: not UTF-8 text\n"
+    );
+}
+
+#[test]
+fn a_saved_index_gives_the_same_results() {
+    let folder = tempfile::tempdir().unwrap();
+    let saved = folder.path().join("index.json");
+    let saved = saved.to_str().unwrap();
+    let built = lumen(&["harbour OR fog", "data", "--save", saved]);
+    assert!(built.status.success());
+    let loaded = lumen(&["harbour OR fog", "--index", saved]);
+    assert!(loaded.status.success());
+    assert_eq!(text(loaded.stdout), text(built.stdout));
+    assert_eq!(text(loaded.stderr), "");
+}
+
+#[test]
+fn a_saved_index_remembers_its_tokenizer() {
+    let folder = tempfile::tempdir().unwrap();
+    let saved = folder.path().join("index.json");
+    let saved = saved.to_str().unwrap();
+    assert!(
+        lumen(&["ship", "--stem", "data/sample.txt", "--save", saved])
+            .status
+            .success()
+    );
+    let output = lumen(&["ship", "--index", saved]);
+    assert_eq!(output.status.code(), Some(2));
+    assert!(
+        text(output.stderr)
+            .ends_with("was built with the stemming tokenizer; search it with that one\n")
+    );
+    let stemmed = lumen(&["ship", "--stem", "--index", saved]);
+    assert_eq!(paths(stemmed.stdout), ["data/sample.txt"]);
+}
+
+#[test]
+fn a_file_that_is_not_an_index_is_rejected() {
+    let output = lumen(&["fog", "--index", "data/sample.txt"]);
+    assert_eq!(output.status.code(), Some(1));
+    assert!(text(output.stderr).starts_with("lumen: data/sample.txt is not a Lumen index: "));
+}
+
+#[test]
+fn files_and_an_index_cannot_be_combined() {
+    let output = lumen(&["fog", "data/sample.txt", "--index", "index.json"]);
+    assert_eq!(output.status.code(), Some(2));
+}
+
+#[test]
+fn matches_can_be_counted_by_folder() {
+    let output = lumen(&["fog", "library", "--format", "folders"]);
+    assert!(output.status.success());
+    assert_eq!(
+        text(output.stdout),
+        "query: fog (ranked by count)\n\
+         \x20   4.00  library/ (3 matches)\n\
+         \x20   3.00    coast/ (2 matches)\n\
+         \x20   1.00      lighthouse/ (1 match)\n\
+         \x20   1.00    inland/ (1 match)\n\
+         3 of 5 documents match\n"
+    );
+}
+
+#[test]
+fn folders_work_with_the_other_options() {
+    let output = lumen(&["river", "library", "--format", "folders", "--in", "mill"]);
+    assert_eq!(
+        text(output.stdout),
+        "query: river (ranked by count)\n\
+         \x20   1.00  library/ (1 match)\n\
+         \x20   1.00    inland/ (1 match)\n\
+         \x20   1.00      mill/ (1 match)\n\
+         1 of 5 documents match\n"
+    );
+    let loose = lumen(&["fog", "data/second.txt", "--format", "folders"]);
+    assert_eq!(
+        text(loose.stdout),
+        "query: fog (ranked by count)\n\
+         \x20   1.00  data/ (1 match)\n\
+         1 of 1 documents match\n"
+    );
+}

@@ -1,0 +1,13 @@
+error[E0072]: recursive type `List` has infinite size
+ --> tests/ui/recursive_without_box.rs:2:1
+  |
+2 | enum List {
+  | ^^^^^^^^^
+3 |     Empty,
+4 |     Item(i32, List),
+  |               ---- recursive without indirection
+  |
+help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
+  |
+4 |     Item(i32, Box<List>),
+  |               ++++    +

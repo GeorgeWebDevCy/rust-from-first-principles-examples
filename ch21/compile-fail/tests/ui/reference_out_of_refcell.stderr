@@ -1,0 +1,8 @@
+error[E0515]: cannot return value referencing temporary value
+  --> tests/ui/reference_out_of_refcell.rs:10:9
+   |
+10 |         &self.lines.borrow()[0]
+   |         ^-------------------^^^
+   |         ||
+   |         |temporary value created here
+   |         returns a value referencing data owned by the current function

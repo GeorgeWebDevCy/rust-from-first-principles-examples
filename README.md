@@ -279,8 +279,17 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch20/compile-fail` | `?` in a `main` without `Result`, `Write` not in scope, a `Result` used as text, a `&Path` as `&str`, a non-serialisable field | `cargo test -p ch20-compile-fail` |
 | `ch20/exercises` | Exercise solutions | `cargo test -p ch20-exercises` |
 | `ch20/lab` | Lab 20: Lumen 0.11.0 searches folders, skips non-UTF-8 files in them, and saves and loads its index as JSON | `cd ch20/lab && cargo bench -p lumen-core --bench search` |
+| `ch21/boxes` | `Box` sizes, a recursive expression tree, moving out of a box, boxed closures | `cargo run -p ch21-boxes` |
+| `ch21/shared` | `Rc` counts and drops, `ptr_eq`, `make_mut` clone on write, `Rc<str>` | `cargo run -p ch21-shared` |
+| `ch21/cells` | `Cell` and `RefCell` behind `&self`, `try_borrow_mut`, `Rc<RefCell<T>>`, `OnceCell` | `cargo run -p ch21-cells` |
+| `ch21/trees` | A folder tree with `Rc` children and `Weak` parents, drop order, a leaking cycle | `cargo run -p ch21-trees` |
+| `ch21/arena` | The same tree in a `Vec` linked by index | `cargo run -p ch21-arena` |
+| `ch21/benchmarks` | Building and walking 100,000 nodes with `Rc`/`Weak` and with an arena | `cargo bench -p ch21-benchmarks` |
+| `ch21/compile-fail` | A recursive type without a `Box`, changing a value in an `Rc`, `Cell::get` on a `String`, a reference out of a `RefCell`, a `Weak` used as a reference | `cargo test -p ch21-compile-fail` |
+| `ch21/exercises` | Exercise solutions | `cargo test -p ch21-exercises` |
+| `ch21/lab` | Lab 21: Lumen 0.12.0 with a `folders` output format that groups matches into an arena tree of folders | `cd ch21/lab && cargo run -p lumen-cli -- fog library --format folders` |
 
-`ch17/lab` to `ch20/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch21/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

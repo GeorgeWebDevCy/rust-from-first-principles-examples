@@ -1,0 +1,7 @@
+error[E0596]: cannot borrow data in an `Rc` as mutable
+ --> tests/ui/mutate_through_rc.rs:7:5
+  |
+7 |     shared.push(4);
+  |     ^^^^^^ cannot borrow as mutable
+  |
+  = help: trait `DerefMut` is required to modify through a dereference, but it is not implemented for `Rc<Vec<i32>>`
