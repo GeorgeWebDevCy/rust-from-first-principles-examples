@@ -24,7 +24,7 @@ jobs:
       - name: Lumen workspaces (ch11/lab onwards), formatting, lints, tests and docs
         shell: bash
         run: |
-          for lab in ch11/lab ch12/lab ch13/lab ch14/lab ch15/lab ch16/lab ch17/lab ch18/lab ch19/lab ch20/lab ch21/lab ch22/lab ch23/lab ch24/lab; do
+          for lab in ch11/lab ch12/lab ch13/lab ch14/lab ch15/lab ch16/lab ch17/lab ch18/lab ch19/lab ch20/lab ch21/lab ch22/lab ch23/lab ch24/lab ch25/lab; do
             echo "::group::$lab"
             (cd "$lab" && cargo fmt --all --check \
               && cargo clippy --workspace --all-targets -- -D warnings \

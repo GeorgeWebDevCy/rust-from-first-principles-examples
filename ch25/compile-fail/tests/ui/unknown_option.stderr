@@ -1,0 +1,5 @@
+error: unknown describe option; expected `skip`
+ --> tests/ui/unknown_option.rs:8:16
+  |
+8 |     #[describe(hide)]
+  |                ^^^^

@@ -1023,6 +1023,53 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch25-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "ch25-describe",
+ "trybuild",
+]
+
+[[package]]
+name = "ch25-declarative"
+version = "0.1.0"
+
+[[package]]
+name = "ch25-describe"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "ch25-exercises"
+version = "0.1.0"
+dependencies = [
+ "ch25-exercises-derive",
+]
+
+[[package]]
+name = "ch25-exercises-derive"
+version = "0.1.0"
+dependencies = [
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "ch25-hygiene"
+version = "0.1.0"
+
+[[package]]
+name = "ch25-procedural"
+version = "0.1.0"
+dependencies = [
+ "ch25-describe",
+]
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

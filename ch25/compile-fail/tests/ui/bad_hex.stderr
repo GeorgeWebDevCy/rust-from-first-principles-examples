@@ -1,0 +1,5 @@
+error: 'g' is not a hex digit
+ --> tests/ui/bad_hex.rs:5:22
+  |
+5 |     let bytes = hex!("ff 0g");
+  |                      ^^^^^^^

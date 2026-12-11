@@ -310,8 +310,15 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch24/compile-fail` | Handlers axum rejects: the body extractor not last (with and without `debug_handler`), a query type that isn't `Deserialize`, a return type that isn't a response, an `Rc` held across `.await` | `cargo test -p ch24-compile-fail` |
 | `ch24/exercises` | Exercise solutions | `cargo test -p ch24-exercises` |
 | `ch24/lab` | Lab 24: Lumen 0.15.0's `lumen-serve` speaks HTTP by default: `/search`, `/documents/{id}` and `/health` as JSON, request logs, graceful shutdown; `--protocol lines` keeps Lab 23's protocol | `cd ch24/lab && cargo run -p lumen-server -- data library` |
+| `ch25/declarative` | `macro_rules!`: rules, fragments, repetition, recursion, macros that declare structs and enums | `cargo run -p ch25-declarative` |
+| `ch25/hygiene` | Hygiene, names passed in, `stringify!`, an exported macro using `$crate`, `line!` and `file!` | `cargo run -p ch25-hygiene` |
+| `ch25/describe` | Procedural macros with `syn` and `quote`: `#[derive(Describe)]` with a helper attribute, `#[logged]`, `hex!` | (a macro crate, used by `ch25/procedural`) |
+| `ch25/procedural` | Using the three procedural macros | `cargo run -p ch25-procedural` |
+| `ch25/compile-fail` | A call no rule matches, a variable hidden by hygiene, endless recursion, and errors reported by procedural macros | `cargo test -p ch25-compile-fail` |
+| `ch25/exercises` | Exercise solutions (Exercise 6's derive is in `ch25/exercises-derive`) | `cargo test -p ch25-exercises` |
+| `ch25/lab` | Lab 25: Lumen 0.16.0 adds `lumen-derive`, whose `#[derive(Record)]` writes `Hit` as table rows for the csv and new tsv formats, with trybuild tests of its errors | `cd ch25/lab && cargo run -p lumen-cli -- "fog AND harbour" data library --format tsv` |
 
-`ch17/lab` to `ch24/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch25/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

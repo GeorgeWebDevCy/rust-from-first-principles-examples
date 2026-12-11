@@ -1,0 +1,15 @@
+error[E0425]: cannot find value `total` in this scope
+  --> tests/ui/hygiene.rs:10:16
+   |
+10 |     println!("{total}");
+   |                ^^^^^ not found in this scope
+   |
+help: an identifier with the same name is defined here, but is not accessible due to macro hygiene
+  --> tests/ui/hygiene.rs:4:13
+   |
+ 4 |         let total = $a + $b;
+   |             ^^^^^
+...
+ 9 |     make_total!(2, 3);
+   |     ----------------- in this macro invocation
+   = note: this error originates in the macro `make_total` (in Nightly builds, run with -Z macro-backtrace for more info)

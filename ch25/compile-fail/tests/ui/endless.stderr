@@ -1,0 +1,11 @@
+error: recursion limit reached while expanding `again!`
+ --> tests/ui/endless.rs:4:9
+  |
+4 |         again!($x + 1)
+  |         ^^^^^^^^^^^^^^
+...
+9 |     let n = again!(0);
+  |             --------- in this macro invocation
+  |
+  = help: consider increasing the recursion limit by adding a `#![recursion_limit = "256"]` attribute to your crate (`$CRATE`)
+  = note: this error originates in the macro `again` (in Nightly builds, run with -Z macro-backtrace for more info)
