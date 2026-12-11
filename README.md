@@ -370,8 +370,14 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch32/compile-fail` | text used as if every reply had some (`content` is an `Option`), tool arguments without `Deserialize`, a `String` tool name matched against `&str` literals | `cargo test -p ch32-compile-fail` |
 | `ch32/exercises` | Exercise solutions (request cost, JSON inside a reply, citations, backoff, fitting the history, redaction) | `cargo test -p ch32-exercises` |
 | `ch32/lab` | Lab 32: Lumen 0.23.0 adds `lumen-llm` and `lumen-ask`, and `lumen --answer`, which answers from the closest passages and checks the answer's citations. **Needs a model server** | `cd ch32/lab && LLM_MODEL=qwen3.5:2b cargo run -p lumen-cli -- "fog OR keeper" library --answer "When does the keeper light the lamp?"` |
+| `ch33/config` | Layered settings (defaults, a TOML file, environment, flags) that remember where each value came from, and a `Secret` type that can't be printed | `cd ch33/config && cargo run -p ch33-config -- lumen.toml` |
+| `ch33/api` | A library written for publishing: documented with `#![warn(missing_docs)]`, examples that run as doc tests, `#[non_exhaustive]` types | `cargo test -p ch33-api` |
+| `ch33/nostd` | A `#![no_std]` library (FNV-1a hash, a fixed-size buffer with a const generic) tested on the host | `cargo test -p ch33-nostd` |
+| `ch33/compile-fail` | Printing a `Secret`, matching a `#[non_exhaustive]` enum and building a `#[non_exhaustive]` struct from another crate | `cargo test -p ch33-compile-fail` |
+| `ch33/exercises` | Exercise solutions (next version, human-readable sizes, archive names, checksum files, layered settings, release notes from a changelog) | `cargo test -p ch33-exercises` |
+| `ch33/lab` | Lab 33: Lumen 1.0.0, with statistics as a default `stats` feature, `lumen.toml`, a long `--version`, a `dist` profile, README, changelog and a tag-triggered release workflow with checksummed archives | `cd ch33/lab && cargo run -p lumen-cli -- --version` |
 
-`ch17/lab` to `ch32/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch32/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+`ch17/lab` to `ch33/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch33/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
 
 `ch31/generate`, `ch31/embed` and Lab 31's `minilm` feature download open-weight models from the Hugging Face Hub into its usual cache the first time they run (the models are under the Apache 2.0 licence). Nothing downloads during `cargo build` or `cargo test`, and CI runs neither program: it only lints the `minilm` feature.
 

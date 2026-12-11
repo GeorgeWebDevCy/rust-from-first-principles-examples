@@ -2912,6 +2912,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch33-api"
+version = "0.1.0"
+
+[[package]]
+name = "ch33-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "ch33-api",
+ "ch33-config",
+ "trybuild",
+]
+
+[[package]]
+name = "ch33-config"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "tempfile",
+ "thiserror 2.0.21",
+ "toml 1.2.3+spec-1.1.0",
+]
+
+[[package]]
+name = "ch33-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch33-nostd"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

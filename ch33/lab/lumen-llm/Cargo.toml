@@ -1,0 +1,23 @@
+[package]
+name = "lumen-llm"
+description = "A client for the chat-completions protocol, with a fake server for tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# A fake model server for tests: it answers with replies chosen in advance.
+fake = ["dep:axum"]
+
+[dependencies]
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+axum = { workspace = true, optional = true }
+
+[dev-dependencies]
+lumen-llm = { path = ".", features = ["fake"] }

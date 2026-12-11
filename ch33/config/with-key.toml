@@ -1,0 +1,5 @@
+embedder = "minilm"
+
+[model]
+name = "qwen3.5:2b"
+api_key = "sk-not-real"

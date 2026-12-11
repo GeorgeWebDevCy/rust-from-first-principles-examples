@@ -1,0 +1,16 @@
+[package]
+name = "lumen-stats"
+description = "Tables and statistics about the documents in a Lumen index"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lumen-core.workspace = true
+polars.workspace = true
+ndarray.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

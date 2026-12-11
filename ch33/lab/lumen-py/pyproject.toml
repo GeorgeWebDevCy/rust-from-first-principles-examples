@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.9.4,<2"]
+build-backend = "maturin"
+
+[project]
+name = "lumen-search"
+version = "1.0.0"
+description = "Lumen's full-text search, from Python"
+requires-python = ">=3.9"
+license = "MIT"
+
+[tool.maturin]
+module-name = "lumen"

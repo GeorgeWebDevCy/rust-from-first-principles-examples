@@ -1,0 +1,17 @@
+[package]
+name = "lumen-ask"
+description = "Answers from Lumen's documents, by a language model, with citations that are checked"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+lumen-core.workspace = true
+lumen-embed.workspace = true
+lumen-llm.workspace = true
+
+[dev-dependencies]
+lumen-llm = { workspace = true, features = ["fake"] }
+tokio.workspace = true

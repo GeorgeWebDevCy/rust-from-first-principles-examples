@@ -1,0 +1,5 @@
+# Settings for this machine. Keys go in LLM_API_KEY, never here.
+embedder = "minilm"
+
+[model]
+name = "qwen3.5:2b"

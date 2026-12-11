@@ -1,0 +1,83 @@
+# Releases Lumen when a version tag such as v1.0.0 is pushed: checks that the tag
+# matches the version in Cargo.toml, runs the tests, builds an archive for each
+# platform, and publishes them with their checksums as a GitHub release whose
+# notes come from CHANGELOG.md.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag must match the version
+        run: |
+          version=$(cargo metadata --format-version 1 --no-deps \
+            | sed -n 's/.*"name":"lumen-cli","version":"\([^"]*\)".*/\1/p')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $version"
+            exit 1
+          fi
+      - name: The changelog must describe it
+        run: grep -q "^## \[${GITHUB_REF_NAME#v}\]" CHANGELOG.md
+      - name: Tests
+        run: cargo test --workspace --locked
+
+  build:
+    needs: check
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu }
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+      - name: Build
+        run: cargo build --profile dist --locked --target ${{ matrix.target }} -p lumen-cli
+      - name: Package
+        shell: bash
+        run: scripts/package.sh ${{ matrix.target }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lumen-${{ matrix.target }}
+          path: dist/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job may write: it creates the release.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Release notes from the changelog
+        run: |
+          awk -v heading="## [${GITHUB_REF_NAME#v}]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat dist/*.sha256 > dist/SHA256SUMS
+          rm dist/*.sha256
+          # A tag with a hyphen, such as v1.0.0-rc.1, is a pre-release: users
+          # aren't offered it as the latest version.
+          flags=()
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Lumen ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md "${flags[@]}"

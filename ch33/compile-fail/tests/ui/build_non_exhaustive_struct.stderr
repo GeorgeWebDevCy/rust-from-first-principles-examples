@@ -1,0 +1,10 @@
+error[E0639]: cannot create non-exhaustive struct using struct expression
+  --> tests/ui/build_non_exhaustive_struct.rs:6:19
+   |
+ 6 |       let version = Version {
+   |  ___________________^
+ 7 | |         major: 1,
+ 8 | |         minor: 0,
+ 9 | |         patch: 0,
+10 | |     };
+   | |_____^
