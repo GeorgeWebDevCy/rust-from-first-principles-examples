@@ -3,6 +3,15 @@
 Every program, exercise solution and lab from *Rust from First Principles: A Complete
 Course in Safe Systems, Concurrency and AI* by George Nicolaou.
 
+The book is published as a series of three volumes, with chapters numbered
+continuously across them:
+
+| Volume | Chapters |
+|---|---|
+| Volume 1: Foundations and Ownership | 1–12 |
+| Volume 2: Abstraction and Concurrency | 13–24 |
+| Volume 3: Advanced Rust and AI | 25–33 |
+
 Each chapter has its own folder. Each program is a small Cargo package with tests that
 check its output, so what the book prints is what you'll see.
 
@@ -255,6 +264,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch17/compile-fail` | `collect` without a type, an unused lazy `map`, changing a vector while iterating, using it after `into_iter`, an iterator over a local, references collected as values | `cargo test -p ch17-compile-fail` |
 | `ch17/exercises` | Exercise solutions | `cargo test -p ch17-exercises` |
 | `ch17/lab` | Lab 17: Lumen 0.8.0 rewritten with iterator pipelines, a lazy tokenizer, and a tokenizer benchmark against the old loops | `cd ch17/lab && cargo bench -p lumen-core --bench search` |
+
+## Chapter 18: Collections
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch18/vectors` | How a `Vec` grows, `with_capacity`, `remove`/`swap_remove`, `sort_unstable`, `dedup`, `binary_search`, `drain`, and `VecDeque` as a ring buffer | `cargo run -p ch18-vectors` |
 | `ch18/maps` | The entry API, `get_disjoint_mut`, keys of your own type, and `BTreeMap` ranges | `cargo run -p ch18-maps` |
 | `ch18/sets-heaps` | `HashSet`, `BTreeSet` set operations, `BinaryHeap`, `Reverse`, and the best k of many | `cargo run -p ch18-sets-heaps` |
@@ -262,6 +276,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch18/compile-fail` | A key without `Hash`, `f64` in a `BTreeSet`, a reference across `push`, two `get_mut`s, inserting while iterating | `cargo test -p ch18-compile-fail` |
 | `ch18/exercises` | Exercise solutions | `cargo test -p ch18-exercises` |
 | `ch18/lab` | Lab 18: Lumen 0.9.0 with a heap-based top k, a sorted vocabulary for `--like` and prefix search, and hints for unindexed words | `cd ch18/lab && cargo bench -p lumen-core --bench search` |
+
+## Chapter 19: Strings and Text
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch19/utf8` | Bytes, `char`s and `char_indices`; slicing on character boundaries; `from_utf8`; raw and byte string literals | `cargo run -p ch19-utf8` |
 | `ch19/building` | `push_str`, `write!`, `+`, `join`; case changes that change length; `Cow<str>` | `cargo run -p ch19-building` |
 | `ch19/parsing` | `find`, `split`, `split_once`, `strip_prefix`, `parse`, and a settings-file parser | `cargo run -p ch19-parsing` |
@@ -271,6 +290,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch19/compile-fail` | Indexing a string, adding two `&str`s, `push_str` with a `String`, returning a slice of a local, a string as a `char` | `cargo test -p ch19-compile-fail` |
 | `ch19/exercises` | Exercise solutions | `cargo test -p ch19-exercises` |
 | `ch19/lab` | Lab 19: Lumen 0.10.0 with Unicode word boundaries, case folding and NFC, and a `--matching` regular-expression filter | `cd ch19/lab && cargo test` |
+
+## Chapter 20: Input, Output and the Operating System
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch20/files` | Whole files, `OpenOptions`, `BufReader`/`BufWriter`, error kinds | `cargo run -p ch20-files` |
 | `ch20/folders` | `Path` methods and a sorted recursive folder walk | `cargo run -p ch20-folders` |
 | `ch20/streams` | Functions over `BufRead`/`Write`, a counting writer, `read`, `io::copy`, standard error | `cargo run -p ch20-streams` |
@@ -279,6 +303,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch20/compile-fail` | `?` in a `main` without `Result`, `Write` not in scope, a `Result` used as text, a `&Path` as `&str`, a non-serialisable field | `cargo test -p ch20-compile-fail` |
 | `ch20/exercises` | Exercise solutions | `cargo test -p ch20-exercises` |
 | `ch20/lab` | Lab 20: Lumen 0.11.0 searches folders, skips non-UTF-8 files in them, and saves and loads its index as JSON | `cd ch20/lab && cargo bench -p lumen-core --bench search` |
+
+## Chapter 21: Smart Pointers and Interior Mutability
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch21/boxes` | `Box` sizes, a recursive expression tree, moving out of a box, boxed closures | `cargo run -p ch21-boxes` |
 | `ch21/shared` | `Rc` counts and drops, `ptr_eq`, `make_mut` clone on write, `Rc<str>` | `cargo run -p ch21-shared` |
 | `ch21/cells` | `Cell` and `RefCell` behind `&self`, `try_borrow_mut`, `Rc<RefCell<T>>`, `OnceCell` | `cargo run -p ch21-cells` |
@@ -288,6 +317,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch21/compile-fail` | A recursive type without a `Box`, changing a value in an `Rc`, `Cell::get` on a `String`, a reference out of a `RefCell`, a `Weak` used as a reference | `cargo test -p ch21-compile-fail` |
 | `ch21/exercises` | Exercise solutions | `cargo test -p ch21-exercises` |
 | `ch21/lab` | Lab 21: Lumen 0.12.0 with a `folders` output format that groups matches into an arena tree of folders | `cd ch21/lab && cargo run -p lumen-cli -- fog library --format folders` |
+
+## Chapter 22: Threads and Shared State
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch22/spawn` | `spawn` and `join`, `move`, panics in threads, scoped threads borrowing local data | `cargo run -p ch22-spawn` |
 | `ch22/sharing` | `Arc`, `Arc<Mutex<T>>` word counts, poisoning, `RwLock` | `cargo run -p ch22-sharing` |
 | `ch22/atomics` | `fetch_add` and `fetch_max`, a stop flag with `Release`/`Acquire`, `OnceLock`, `LazyLock` | `cargo run -p ch22-atomics` |
@@ -297,6 +331,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch22/compile-fail` | Borrowing into `spawn`, two threads changing one counter, an `Rc` sent to a thread, an `Arc<RefCell>` shared, a `Mutex` used without `lock` | `cargo test -p ch22-compile-fail` |
 | `ch22/exercises` | Exercise solutions | `cargo test -p ch22-exercises` |
 | `ch22/lab` | Lab 22: Lumen 0.13.0 reads and tokenizes files on several threads (`--jobs`), building exactly the same index | `cd ch22/lab && cargo bench -p lumen-core --bench search -- "index 200"` |
+
+## Chapter 23: Asynchronous Programming
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch23/basics` | `async fn`, `.await`, `join!`, `tokio::spawn`, ten thousand tasks | `cargo run -p ch23-basics` |
 | `ch23/machinery` | A hand-written `Future`, a ten-line `block_on` executor, a future woken by another thread | `cargo run -p ch23-machinery` |
 | `ch23/files` | `tokio::fs`, `JoinSet`, async lines and writes, `spawn_blocking` | `cargo run -p ch23-files` |
@@ -304,12 +343,22 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch23/compile-fail` | A future used without `.await`, `.await` outside async code, an `Rc` or `MutexGuard` held across `.await` in a spawned task, a recursive `async fn` | `cargo test -p ch23-compile-fail` |
 | `ch23/exercises` | Exercise solutions | `cargo test -p ch23-exercises` |
 | `ch23/lab` | Lab 23: Lumen 0.14.0 adds `lumen-serve`, which answers queries over TCP, a task per connection, with graceful shutdown | `cd ch23/lab && cargo run -p lumen-server -- data library` |
+
+## Chapter 24: Building a Networked Service
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch24/http` | An HTTP server and client written by hand over tokio's TCP, to show what HTTP is | `cargo run -p ch24-http` |
 | `ch24/api` | A JSON API with axum: routes, `State`, `Path`, `Query` and `Json` extractors, an error type, requests sent in-process with `oneshot` | `cargo run -p ch24-api` |
 | `ch24/served` | Serving with `axum::serve`, `tracing` logs, a `from_fn` middleware, graceful shutdown, a reqwest client | `cargo run -p ch24-served` |
 | `ch24/compile-fail` | Handlers axum rejects: the body extractor not last (with and without `debug_handler`), a query type that isn't `Deserialize`, a return type that isn't a response, an `Rc` held across `.await` | `cargo test -p ch24-compile-fail` |
 | `ch24/exercises` | Exercise solutions | `cargo test -p ch24-exercises` |
 | `ch24/lab` | Lab 24: Lumen 0.15.0's `lumen-serve` speaks HTTP by default: `/search`, `/documents/{id}` and `/health` as JSON, request logs, graceful shutdown; `--protocol lines` keeps Lab 23's protocol | `cd ch24/lab && cargo run -p lumen-server -- data library` |
+
+## Chapter 25: Macros
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch25/declarative` | `macro_rules!`: rules, fragments, repetition, recursion, macros that declare structs and enums | `cargo run -p ch25-declarative` |
 | `ch25/hygiene` | Hygiene, names passed in, `stringify!`, an exported macro using `$crate`, `line!` and `file!` | `cargo run -p ch25-hygiene` |
 | `ch25/describe` | Procedural macros with `syn` and `quote`: `#[derive(Describe)]` with a helper attribute, `#[logged]`, `hex!` | (a macro crate, used by `ch25/procedural`) |
@@ -317,6 +366,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch25/compile-fail` | A call no rule matches, a variable hidden by hygiene, endless recursion, and errors reported by procedural macros | `cargo test -p ch25-compile-fail` |
 | `ch25/exercises` | Exercise solutions (Exercise 6's derive is in `ch25/exercises-derive`) | `cargo test -p ch25-exercises` |
 | `ch25/lab` | Lab 25: Lumen 0.16.0 adds `lumen-derive`, whose `#[derive(Record)]` writes `Hit` as table rows for the csv and new tsv formats, with trybuild tests of its errors | `cd ch25/lab && cargo run -p lumen-cli -- "fog AND harbour" data library --format tsv` |
+
+## Chapter 26: Unsafe Rust
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch26/pointers` | Raw pointers: `&raw const`/`&raw mut`, null, `add`, `ptr::swap`, a hand-written `split_at_mut` | `cargo run -p ch26-pointers` |
 | `ch26/superpowers` | `unsafe fn` with `# Safety`, `static mut` beside an atomic, `unsafe impl Send`, a union | `cargo run -p ch26-superpowers` |
 | `ch26/uninit` | `MaybeUninit`, and `StackVec`, a safe fixed-capacity vector over it | `cargo run -p ch26-uninit`; `cargo +nightly miri test -p ch26-uninit --lib` |
@@ -324,18 +378,33 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch26/compile-fail` | A raw pointer read or `unsafe fn` call outside `unsafe`, a reference to a `static mut`, a raw pointer sent to a thread, a union read, `unsafe impl` of a safe trait | `cargo test -p ch26-compile-fail` |
 | `ch26/exercises` | Exercise solutions (they pass under Miri too) | `cargo test -p ch26-exercises` |
 | `ch26/lab` | Lab 26: Lumen 0.17.0 adds `StrArena`, a string arena with a safe API checked by Miri, an interner, and `lumen --words N` | `cd ch26/lab && cargo run -p lumen-cli -- "fog AND harbour" data library --words 5` |
+
+## Chapter 27: Foreign Functions and Interoperability
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch27/c-from-rust` | Calling C: a build script with `cc`, `unsafe extern "C"` with `safe fn`, a `#[repr(C)]` struct, `CString`/`CStr`, a callback, safe wrappers | `cargo run -p ch27-c-from-rust` |
 | `ch27/export` | A Rust library with a C interface: an opaque `Tally` handle, `#[unsafe(no_mangle)]`, strings Rust frees, a cbindgen header checked by a test | `cargo test -p ch27-export` (`UPDATE_HEADER=1` rewrites `include/tally.h`) |
 | `ch27/c-host` | C code using the Rust library through `tally.h` | `cargo run -p ch27-c-host` |
 | `ch27/compile-fail` | A non-`unsafe` extern block, a foreign call outside `unsafe`, `#[no_mangle]` without `unsafe`, a `String` and a `&str` passed to C | `cargo test -p ch27-compile-fail` |
 | `ch27/exercises` | Exercise solutions (`strlen`, `qsort`, a C min/max, exported functions and a handle) | `cargo test -p ch27-exercises` |
 | `ch27/lab` | Lab 27: Lumen 0.18.0 adds `lumen-py`, a Python package built with PyO3 and maturin, tested with pytest | `cd ch27/lab/lumen-py && maturin develop && pytest tests` (in a virtual environment) |
+
+## Chapter 28: Performance
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch28/allocations` | A counting global allocator, and fewer allocations by reserving, appending, borrowing, `Cow` and reusing a buffer | `cargo run -p ch28-allocations` |
 | `ch28/layout` | Padding and field order (`offset_of!`), niches, enum sizes, arrays of structs and structs of arrays | `cargo run -p ch28-layout` |
 | `ch28/speed` | Memory order, rows against columns, bounds checks and SIMD, with criterion benchmarks | `cargo bench -p ch28-speed` |
 | `ch28/compile-fail` | `GlobalAlloc` without `unsafe impl`, two global allocators, a vector moved in a loop | `cargo test -p ch28-compile-fail` |
 | `ch28/exercises` | Exercise solutions, with allocation counts checked by a per-thread counting allocator | `cargo test -p ch28-exercises` |
 | `ch28/lab` | Lab 28: Lumen 0.19.0 tokenizes in linear time, allocates per term instead of per word, uses FxHash, and records each change in `PERFORMANCE.md` | `cd ch28/lab && cargo bench -p lumen-core` |
+
+## Chapter 29: Numerical Computing and Data
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch29/arrays` | ndarray: making arrays, views and slices, arithmetic with broadcasting, reductions along an axis, `Zip`, matrix products, a slice viewed as an array | `cargo run -p ch29-arrays` |
 | `ch29/precision` | Floating-point rounding, sums that drift (Kahan), cancellation in variance (two passes, Welford), tolerances, rounding modes, NaN and `total_cmp` | `cargo run -p ch29-precision` |
 | `ch29/linalg` | Gaussian elimination with partial pivoting, least squares by the normal equations, and digits lost to badly scaled data | `cargo run -p ch29-linalg` |
@@ -343,6 +412,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch29/compile-fail` | An `Array2` built from one dimension, a float array times an integer array, an array moved by `+` | `cargo test -p ch29-compile-fail` |
 | `ch29/exercises` | Exercise solutions (column statistics, standardising, a running variance, moving averages, a cosine matrix, power iteration) | `cargo test -p ch29-exercises` |
 | `ch29/lab` | Lab 29: Lumen 0.20.0 adds `lumen-stats`, a Polars table of documents, a folder summary and the most similar pairs by one ndarray matrix product, written by `lumen --stats FILE` | `cd ch29/lab && cargo run -p lumen-cli -- fog library --stats stats.csv` |
+
+## Chapter 30: Machine Learning in Rust
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch30/linear` | linfa: a linear regression on seeded data, a shuffled train/test split, mean absolute error and R² | `cargo run -p ch30-linear` |
 | `ch30/clusters` | linfa: k-means clustering, inertia for k = 1 to 5, centroids and new points assigned | `cargo run -p ch30-clusters` |
 | `ch30/classify` | linfa: logistic regression, a confusion matrix, accuracy, precision, recall, F1 and probabilities | `cargo run -p ch30-classify` |
@@ -351,6 +425,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch30/compile-fail` | `fit` without linfa's `Fit` trait, a tensor of the wrong rank, an integer tensor where floats are needed | `cargo test -p ch30-compile-fail` |
 | `ch30/exercises` | Exercise solutions (accuracy, a confusion matrix, a seeded split, k folds, gradient descent and k-means by hand) | `cargo test -p ch30-exercises` |
 | `ch30/lab` | Lab 30: Lumen 0.21.0 adds `lumen-classify`, multinomial naive Bayes trained on `topics/`, cross-validated, saved as JSON, used by `lumen --classify` | `cd ch30/lab && cargo run -p lumen-cli -- fog library --classify topics` |
+
+## Chapter 31: Running Language Models Locally
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch31/attention` | Candle: scaled dot-product attention on four tokens, with and without a causal mask | `cargo run -p ch31-attention` |
 | `ch31/sampling` | Temperature, and argmax, top-k and top-p sampling with candle-transformers' `LogitsProcessor` (seeded) | `cargo run -p ch31-sampling` |
 | `ch31/tokenize` | Training a small BPE tokenizer with `tokenizers`, then encoding and decoding | `cargo run -p ch31-tokenize` |
@@ -360,6 +439,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch31/compile-fail` | `?` from a `Send + Sync` boxed error into `Box<dyn Error>`, an encoding used without handling its `Result`, `forward` through a `&` reference | `cargo test -p ch31-compile-fail` |
 | `ch31/exercises` | Exercise solutions (softmax with temperature, top-p, mean pooling, attention, nearest vectors, key-value cache size) | `cargo test -p ch31-exercises` |
 | `ch31/lab` | Lab 31: Lumen 0.22.0 adds `lumen-embed`, an `Embedder` trait with a hashing embedder and MiniLM behind the `minilm` feature, and `lumen --meaning` | `cd ch31/lab && cargo run -p lumen-cli -- "ships OR mill" library --meaning "vessels sailing past in the dark"` |
+
+## Chapter 32: Building AI Applications
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch32/llm` | `ch32-llm`: a small chat-completions client on reqwest and serde (timeouts, retries, hidden key, streaming, tools, JSON Schema output) and, behind the `fake` feature, a fake server for tests | `cargo test -p ch32-llm` |
 | `ch32/ask` | One question to a model, with token counts. **Needs a model server** (`LLM_MODEL`, `LLM_BASE_URL`) | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-ask -- "Why do lighthouses flash in different patterns?"` |
 | `ch32/stream` | A reply streamed as server-sent events, with time to the first piece. **Needs a model server** | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-stream` |
@@ -370,6 +454,11 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch32/compile-fail` | text used as if every reply had some (`content` is an `Option`), tool arguments without `Deserialize`, a `String` tool name matched against `&str` literals | `cargo test -p ch32-compile-fail` |
 | `ch32/exercises` | Exercise solutions (request cost, JSON inside a reply, citations, backoff, fitting the history, redaction) | `cargo test -p ch32-exercises` |
 | `ch32/lab` | Lab 32: Lumen 0.23.0 adds `lumen-llm` and `lumen-ask`, and `lumen --answer`, which answers from the closest passages and checks the answer's citations. **Needs a model server** | `cd ch32/lab && LLM_MODEL=qwen3.5:2b cargo run -p lumen-cli -- "fog OR keeper" library --answer "When does the keeper light the lamp?"` |
+
+## Chapter 33: Capstone: Shipping a Rust AI Tool
+
+| Folder | What it shows | Run it |
+|---|---|---|
 | `ch33/config` | Layered settings (defaults, a TOML file, environment, flags) that remember where each value came from, and a `Secret` type that can't be printed | `cd ch33/config && cargo run -p ch33-config -- lumen.toml` |
 | `ch33/api` | A library written for publishing: documented with `#![warn(missing_docs)]`, examples that run as doc tests, `#[non_exhaustive]` types | `cargo test -p ch33-api` |
 | `ch33/nostd` | A `#![no_std]` library (FNV-1a hash, a fixed-size buffer with a const generic) tested on the host | `cargo test -p ch33-nostd` |
