@@ -1,0 +1,10 @@
+error[E0733]: recursion in an async fn requires boxing
+ --> tests/ui/recursive_async_fn.rs:2:1
+  |
+2 | async fn count_down(n: u32) {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5 |         count_down(n - 1).await;
+  |         ----------------------- recursive call here
+  |
+  = note: a recursive `async fn` call must introduce indirection such as `Box::pin` to avoid an infinitely sized future

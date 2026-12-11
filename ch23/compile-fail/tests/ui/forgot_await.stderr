@@ -1,0 +1,10 @@
+error[E0599]: no method named `len` found for opaque type `impl Future<Output = String>` in the current scope
+ --> tests/ui/forgot_await.rs:9:25
+  |
+9 |     println!("{}", text.len());
+  |                         ^^^ method not found in `impl Future<Output = String>`
+  |
+help: consider `await`ing on the `Future` and calling the method on its `Output`
+  |
+9 |     println!("{}", text.await.len());
+  |                         ++++++

@@ -1,0 +1,27 @@
+error: future cannot be sent between threads safely
+  --> tests/ui/std_guard_across_await.rs:10:18
+   |
+10 |       let handle = tokio::spawn(async move {
+   |  __________________^
+11 | |         let mut guard = shared.lock().unwrap();
+12 | |         tokio::time::sleep(Duration::from_millis(10)).await;
+13 | |         *guard += 1;
+14 | |     });
+   | |______^ future created by async block is not `Send`
+   |
+   = help: within `{async block@$DIR/tests/ui/std_guard_across_await.rs:10:31: 10:41}`, the trait `Send` is not implemented for `std::sync::MutexGuard<'_, i32>`
+note: future is not `Send` as this value is used across an await
+  --> tests/ui/std_guard_across_await.rs:12:55
+   |
+11 |         let mut guard = shared.lock().unwrap();
+   |             --------- has type `std::sync::MutexGuard<'_, i32>` which is not `Send`
+12 |         tokio::time::sleep(Duration::from_millis(10)).await;
+   |                                                       ^^^^^ await occurs here, with `mut guard` maybe used later
+note: required by a bound in `tokio::spawn`
+  --> $CARGO/tokio-$VERSION/src/task/spawn.rs
+   |
+   |     pub fn spawn<F>(future: F) -> JoinHandle<F::Output>
+   |            ----- required by a bound in this function
+   |     where
+   |         F: Future + Send + 'static,
+   |                     ^^^^ required by this bound in `spawn`

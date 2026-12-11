@@ -297,8 +297,15 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch22/compile-fail` | Borrowing into `spawn`, two threads changing one counter, an `Rc` sent to a thread, an `Arc<RefCell>` shared, a `Mutex` used without `lock` | `cargo test -p ch22-compile-fail` |
 | `ch22/exercises` | Exercise solutions | `cargo test -p ch22-exercises` |
 | `ch22/lab` | Lab 22: Lumen 0.13.0 reads and tokenizes files on several threads (`--jobs`), building exactly the same index | `cd ch22/lab && cargo bench -p lumen-core --bench search -- "index 200"` |
+| `ch23/basics` | `async fn`, `.await`, `join!`, `tokio::spawn`, ten thousand tasks | `cargo run -p ch23-basics` |
+| `ch23/machinery` | A hand-written `Future`, a ten-line `block_on` executor, a future woken by another thread | `cargo run -p ch23-machinery` |
+| `ch23/files` | `tokio::fs`, `JoinSet`, async lines and writes, `spawn_blocking` | `cargo run -p ch23-files` |
+| `ch23/coordination` | `timeout`, `select!` and cancellation, an actor with `mpsc` and `oneshot`, a `Semaphore` | `cargo run -p ch23-coordination` |
+| `ch23/compile-fail` | A future used without `.await`, `.await` outside async code, an `Rc` or `MutexGuard` held across `.await` in a spawned task, a recursive `async fn` | `cargo test -p ch23-compile-fail` |
+| `ch23/exercises` | Exercise solutions | `cargo test -p ch23-exercises` |
+| `ch23/lab` | Lab 23: Lumen 0.14.0 adds `lumen-serve`, which answers queries over TCP, a task per connection, with graceful shutdown | `cd ch23/lab && cargo run -p lumen-server -- data library` |
 
-`ch17/lab` to `ch22/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch23/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 

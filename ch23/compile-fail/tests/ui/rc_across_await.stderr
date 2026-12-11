@@ -1,0 +1,27 @@
+error: future cannot be sent between threads safely
+  --> tests/ui/rc_across_await.rs:7:18
+   |
+ 7 |       let handle = tokio::spawn(async {
+   |  __________________^
+ 8 | |         let shared = Rc::new(5);
+ 9 | |         tokio::time::sleep(Duration::from_millis(10)).await;
+10 | |         println!("{shared}");
+11 | |     });
+   | |______^ future created by async block is not `Send`
+   |
+   = help: within `{async block@$DIR/tests/ui/rc_across_await.rs:7:31: 7:36}`, the trait `Send` is not implemented for `Rc<i32>`
+note: future is not `Send` as this value is used across an await
+  --> tests/ui/rc_across_await.rs:9:55
+   |
+ 8 |         let shared = Rc::new(5);
+   |             ------ has type `Rc<i32>` which is not `Send`
+ 9 |         tokio::time::sleep(Duration::from_millis(10)).await;
+   |                                                       ^^^^^ await occurs here, with `shared` maybe used later
+note: required by a bound in `tokio::spawn`
+  --> $CARGO/tokio-$VERSION/src/task/spawn.rs
+   |
+   |     pub fn spawn<F>(future: F) -> JoinHandle<F::Output>
+   |            ----- required by a bound in this function
+   |     where
+   |         F: Future + Send + 'static,
+   |                     ^^^^ required by this bound in `spawn`

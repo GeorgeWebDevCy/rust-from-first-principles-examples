@@ -1,0 +1,91 @@
+//! Lumen's error type.
+use std::io;
+
+use thiserror::Error;
+
+use crate::query::ParseError;
+
+/// Everything that can go wrong in a Lumen search.
+#[derive(Debug, Error)]
+pub enum LumenError {
+    #[error("bad query")]
+    Query(#[from] ParseError),
+    #[error("cannot read {path}")]
+    Read { path: String, source: io::Error },
+    #[error("every file was empty")]
+    NoDocuments,
+    #[error("unknown format {name:?} (choose from {known})")]
+    UnknownFormat { name: String, known: String },
+    #[error("cannot write the results")]
+    Write(#[source] io::Error),
+    #[error("cannot save the index to {path}")]
+    Save { path: String, source: io::Error },
+    #[error("{path} is not a Lumen index")]
+    Load {
+        path: String,
+        source: serde_json::Error,
+    },
+    #[error("{path} is index format {found}, and this Lumen reads format {expected}")]
+    Format {
+        path: String,
+        found: u32,
+        expected: u32,
+    },
+    #[error("{path} was built with the {saved} tokenizer; search it with that one")]
+    Tokenizer { path: String, saved: String },
+    #[error("the server failed")]
+    Serve(#[source] io::Error),
+}
+
+impl LumenError {
+    /// The process exit code: 2 for a mistake in the command, 1 for anything else.
+    pub fn exit_code(&self) -> i32 {
+        match self {
+            LumenError::Query(_)
+            | LumenError::UnknownFormat { .. }
+            | LumenError::Tokenizer { .. } => 2,
+            LumenError::Read { .. }
+            | LumenError::NoDocuments
+            | LumenError::Write(_)
+            | LumenError::Save { .. }
+            | LumenError::Load { .. }
+            | LumenError::Format { .. }
+            | LumenError::Serve(_) => 1,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::error::Error;
+
+    use super::*;
+    use crate::index_files;
+
+    #[test]
+    fn a_parse_error_is_the_source_of_a_query_error() {
+        let error = LumenError::from(ParseError::UnclosedParen);
+        assert_eq!(error.to_string(), "bad query");
+        assert_eq!(
+            error.source().map(|cause| cause.to_string()),
+            Some(String::from("a '(' is never closed"))
+        );
+        assert_eq!(error.exit_code(), 2);
+    }
+
+    #[test]
+    fn a_missing_file_is_a_read_error() {
+        let error = index_files(&[String::from("no/such/file.txt")]).unwrap_err();
+        let LumenError::Read { path, source } = &error else {
+            panic!("expected a read error, got {error:?}");
+        };
+        assert_eq!(path, "no/such/file.txt");
+        assert_eq!(source.kind(), io::ErrorKind::NotFound);
+        assert_eq!(error.exit_code(), 1);
+    }
+
+    #[test]
+    fn no_files_means_no_documents() {
+        assert!(matches!(index_files(&[]), Err(LumenError::NoDocuments)));
+    }
+}

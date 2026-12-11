@@ -1,0 +1,7 @@
+error[E0728]: `await` is only allowed inside `async` functions and blocks
+ --> tests/ui/await_outside_async.rs:7:26
+  |
+6 | fn main() {
+  | --------- this is not `async`
+7 |     let value = answer().await;
+  |                          ^^^^^ only allowed inside `async` functions and blocks
