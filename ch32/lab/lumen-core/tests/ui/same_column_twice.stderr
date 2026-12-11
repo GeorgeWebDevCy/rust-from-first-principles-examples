@@ -1,0 +1,5 @@
+error: two columns are called "path"
+ --> tests/ui/same_column_twice.rs:7:5
+  |
+7 |     title: String,
+  |     ^^^^^

@@ -1,0 +1,16 @@
+error[E0308]: mismatched types
+ --> tests/ui/tool_name_match.rs:7:9
+  |
+6 |     match call.function.name {
+  |           ------------------ this expression has type `String`
+7 |         "search" => "searched",
+  |         ^^^^^^^^ expected `String`, found `&str`
+
+error[E0308]: mismatched types
+ --> tests/ui/tool_name_match.rs:8:9
+  |
+6 |     match call.function.name {
+  |           ------------------ this expression has type `String`
+7 |         "search" => "searched",
+8 |         "read" => "read",
+  |         ^^^^^^ expected `String`, found `&str`

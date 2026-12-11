@@ -2830,6 +2830,88 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch32-ask"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "tokio",
+]
+
+[[package]]
+name = "ch32-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "serde",
+ "serde_json",
+ "tokio",
+ "trybuild",
+]
+
+[[package]]
+name = "ch32-evaluate"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "tokio",
+]
+
+[[package]]
+name = "ch32-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch32-extract"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "ch32-guard"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "ch32-llm"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "ch32-llm",
+ "reqwest 0.13.5",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+]
+
+[[package]]
+name = "ch32-stream"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "ch32-tools"
+version = "0.1.0"
+dependencies = [
+ "ch32-llm",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

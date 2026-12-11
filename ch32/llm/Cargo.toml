@@ -1,0 +1,21 @@
+[package]
+name = "ch32-llm"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# A fake model server for tests: it answers with replies chosen in advance.
+fake = ["dep:axum"]
+
+[dependencies]
+reqwest = { version = "0.13", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", optional = true }
+
+[dev-dependencies]
+ch32-llm = { path = ".", features = ["fake"] }

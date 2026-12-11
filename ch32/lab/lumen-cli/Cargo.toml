@@ -1,0 +1,31 @@
+[package]
+name = "lumen-cli"
+description = "Search plain-text files with AND, OR and NOT"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "lumen"
+path = "src/main.rs"
+
+[features]
+# Offer the MiniLM model to --embedder. It downloads about 90 MB when first used.
+minilm = ["lumen-embed/minilm"]
+
+[dependencies]
+lumen-core.workspace = true
+lumen-stats.workspace = true
+lumen-classify.workspace = true
+lumen-embed.workspace = true
+lumen-ask.workspace = true
+lumen-llm.workspace = true
+tokio.workspace = true
+clap.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+lumen-llm = { workspace = true, features = ["fake"] }
+tempfile.workspace = true

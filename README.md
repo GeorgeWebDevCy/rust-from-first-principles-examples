@@ -360,10 +360,22 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch31/compile-fail` | `?` from a `Send + Sync` boxed error into `Box<dyn Error>`, an encoding used without handling its `Result`, `forward` through a `&` reference | `cargo test -p ch31-compile-fail` |
 | `ch31/exercises` | Exercise solutions (softmax with temperature, top-p, mean pooling, attention, nearest vectors, key-value cache size) | `cargo test -p ch31-exercises` |
 | `ch31/lab` | Lab 31: Lumen 0.22.0 adds `lumen-embed`, an `Embedder` trait with a hashing embedder and MiniLM behind the `minilm` feature, and `lumen --meaning` | `cd ch31/lab && cargo run -p lumen-cli -- "ships OR mill" library --meaning "vessels sailing past in the dark"` |
+| `ch32/llm` | `ch32-llm`: a small chat-completions client on reqwest and serde (timeouts, retries, hidden key, streaming, tools, JSON Schema output) and, behind the `fake` feature, a fake server for tests | `cargo test -p ch32-llm` |
+| `ch32/ask` | One question to a model, with token counts. **Needs a model server** (`LLM_MODEL`, `LLM_BASE_URL`) | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-ask -- "Why do lighthouses flash in different patterns?"` |
+| `ch32/stream` | A reply streamed as server-sent events, with time to the first piece. **Needs a model server** | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-stream` |
+| `ch32/extract` | Structured output against a JSON Schema, checked with serde and retried once with the error. **Needs a model server** | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-extract` |
+| `ch32/tools` | A bounded tool-calling loop with `search` and `read` over a small library. **Needs a model server** | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-tools` |
+| `ch32/guard` | Prompt injection: outside text marked as data, and an action tool that runs only after a person approves. **Needs a model server** | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-guard` |
+| `ch32/evaluate` | A small evaluation: five cases, three runs each, with a score. **Needs a model server** | `LLM_MODEL=qwen3.5:2b cargo run -p ch32-evaluate` |
+| `ch32/compile-fail` | text used as if every reply had some (`content` is an `Option`), tool arguments without `Deserialize`, a `String` tool name matched against `&str` literals | `cargo test -p ch32-compile-fail` |
+| `ch32/exercises` | Exercise solutions (request cost, JSON inside a reply, citations, backoff, fitting the history, redaction) | `cargo test -p ch32-exercises` |
+| `ch32/lab` | Lab 32: Lumen 0.23.0 adds `lumen-llm` and `lumen-ask`, and `lumen --answer`, which answers from the closest passages and checks the answer's citations. **Needs a model server** | `cd ch32/lab && LLM_MODEL=qwen3.5:2b cargo run -p lumen-cli -- "fog OR keeper" library --answer "When does the keeper light the lamp?"` |
 
-`ch17/lab` to `ch31/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch31/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+`ch17/lab` to `ch32/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` to `ch32/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
 
 `ch31/generate`, `ch31/embed` and Lab 31's `minilm` feature download open-weight models from the Hugging Face Hub into its usual cache the first time they run (the models are under the Apache 2.0 licence). Nothing downloads during `cargo build` or `cargo test`, and CI runs neither program: it only lints the `minilm` feature.
+
+The `ch32` programs and Lab 32's `--answer` talk to any server that speaks the chat-completions protocol: a local one such as Ollama (the default address, `http://localhost:11434/v1`) or a hosted service, set with `LLM_BASE_URL`, `LLM_MODEL` and, if the service needs one, `LLM_API_KEY`. With Ollama's Qwen 3.5 models, set `LLM_REASONING_EFFORT=none` for quick answers. Their tests never need a model or a network: they run against `ch32-llm`'s fake server.
 
 ## Licence
 

@@ -1,0 +1,15 @@
+[package]
+name = "ch32-extract"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+ch32-llm = { path = "../llm" }
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+ch32-llm = { path = "../llm", features = ["fake"] }
