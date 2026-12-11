@@ -1,0 +1,13 @@
+error: creating a shared reference to mutable static
+ --> tests/ui/static_mut_ref.rs:7:28
+  |
+7 |         let visits: &u32 = &VISITS;
+  |                            ^^^^^^^ shared reference to mutable static
+  |
+  = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+  = note: `#[deny(static_mut_refs)]` (part of `#[deny(rust_2024_compatibility)]`) on by default
+help: use `&raw const` instead to create a raw pointer
+  |
+7 |         let visits: &u32 = &raw const VISITS;
+  |                             +++++++++

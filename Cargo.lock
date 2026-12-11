@@ -1070,6 +1070,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch26-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch26-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch26-miri"
+version = "0.1.0"
+
+[[package]]
+name = "ch26-pointers"
+version = "0.1.0"
+
+[[package]]
+name = "ch26-superpowers"
+version = "0.1.0"
+
+[[package]]
+name = "ch26-uninit"
+version = "0.1.0"
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

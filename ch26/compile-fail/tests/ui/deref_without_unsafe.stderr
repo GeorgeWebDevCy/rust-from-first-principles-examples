@@ -1,0 +1,7 @@
+error[E0133]: dereference of raw pointer is unsafe and requires unsafe block
+ --> tests/ui/deref_without_unsafe.rs:5:20
+  |
+5 |     println!("{}", *pointer);
+  |                    ^^^^^^^^ dereference of raw pointer
+  |
+  = note: raw pointers may be null, dangling or unaligned; they can violate aliasing rules and cause data races: all of these are undefined behavior

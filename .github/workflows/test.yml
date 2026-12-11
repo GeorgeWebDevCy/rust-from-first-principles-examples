@@ -24,7 +24,7 @@ jobs:
       - name: Lumen workspaces (ch11/lab onwards), formatting, lints, tests and docs
         shell: bash
         run: |
-          for lab in ch11/lab ch12/lab ch13/lab ch14/lab ch15/lab ch16/lab ch17/lab ch18/lab ch19/lab ch20/lab ch21/lab ch22/lab ch23/lab ch24/lab ch25/lab; do
+          for lab in ch11/lab ch12/lab ch13/lab ch14/lab ch15/lab ch16/lab ch17/lab ch18/lab ch19/lab ch20/lab ch21/lab ch22/lab ch23/lab ch24/lab ch25/lab ch26/lab; do
             echo "::group::$lab"
             (cd "$lab" && cargo fmt --all --check \
               && cargo clippy --workspace --all-targets -- -D warnings \
@@ -34,3 +34,16 @@ jobs:
           done
         env:
           RUSTDOCFLAGS: -D warnings
+  miri:
+    # Miri checks the unsafe code in Chapter 26 for undefined behaviour. It needs
+    # nightly Rust and is slow, so it runs only those tests, on one system.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install nightly Rust with Miri
+        run: rustup toolchain install nightly --profile minimal --component miri,rust-src
+      - name: Chapter 26 lessons and exercises under Miri
+        run: cargo +nightly miri test -p ch26-uninit -p ch26-miri -p ch26-exercises
+      - name: Lab 26's arena and interner under Miri
+        working-directory: ch26/lab
+        run: cargo +nightly miri test -p lumen-core --lib -- arena vocab

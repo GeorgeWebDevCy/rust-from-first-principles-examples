@@ -1,0 +1,11 @@
+error[E0199]: implementing the trait `Clone` is not unsafe
+ --> tests/ui/unsafe_impl_safe_trait.rs:4:1
+  |
+4 | unsafe impl Clone for Tide {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+help: remove `unsafe` from this trait implementation
+  |
+4 - unsafe impl Clone for Tide {
+4 + impl Clone for Tide {
+  |
