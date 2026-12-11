@@ -1,0 +1,7 @@
+error: extern blocks must be unsafe
+ --> tests/ui/extern_block_not_unsafe.rs:5:1
+  |
+5 | / extern "C" {
+6 | |     fn abs(x: c_int) -> c_int;
+7 | | }
+  | |_^

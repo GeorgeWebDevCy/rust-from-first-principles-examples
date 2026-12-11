@@ -324,8 +324,14 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch26/compile-fail` | A raw pointer read or `unsafe fn` call outside `unsafe`, a reference to a `static mut`, a raw pointer sent to a thread, a union read, `unsafe impl` of a safe trait | `cargo test -p ch26-compile-fail` |
 | `ch26/exercises` | Exercise solutions (they pass under Miri too) | `cargo test -p ch26-exercises` |
 | `ch26/lab` | Lab 26: Lumen 0.17.0 adds `StrArena`, a string arena with a safe API checked by Miri, an interner, and `lumen --words N` | `cd ch26/lab && cargo run -p lumen-cli -- "fog AND harbour" data library --words 5` |
+| `ch27/c-from-rust` | Calling C: a build script with `cc`, `unsafe extern "C"` with `safe fn`, a `#[repr(C)]` struct, `CString`/`CStr`, a callback, safe wrappers | `cargo run -p ch27-c-from-rust` |
+| `ch27/export` | A Rust library with a C interface: an opaque `Tally` handle, `#[unsafe(no_mangle)]`, strings Rust frees, a cbindgen header checked by a test | `cargo test -p ch27-export` (`UPDATE_HEADER=1` rewrites `include/tally.h`) |
+| `ch27/c-host` | C code using the Rust library through `tally.h` | `cargo run -p ch27-c-host` |
+| `ch27/compile-fail` | A non-`unsafe` extern block, a foreign call outside `unsafe`, `#[no_mangle]` without `unsafe`, a `String` and a `&str` passed to C | `cargo test -p ch27-compile-fail` |
+| `ch27/exercises` | Exercise solutions (`strlen`, `qsort`, a C min/max, exported functions and a handle) | `cargo test -p ch27-exercises` |
+| `ch27/lab` | Lab 27: Lumen 0.18.0 adds `lumen-py`, a Python package built with PyO3 and maturin, tested with pytest | `cd ch27/lab/lumen-py && maturin develop && pytest tests` (in a virtual environment) |
 
-`ch17/lab` to `ch26/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch27/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` is a workspace of its own too, built by maturin, so the lab's `cargo test` doesn't need Python.
 
 ## Licence
 

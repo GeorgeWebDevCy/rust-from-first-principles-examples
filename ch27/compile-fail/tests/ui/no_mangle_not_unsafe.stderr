@@ -1,0 +1,10 @@
+error: unsafe attribute used without unsafe
+ --> tests/ui/no_mangle_not_unsafe.rs:3:3
+  |
+3 | #[no_mangle]
+  |   ^^^^^^^^^ usage of unsafe attribute
+  |
+help: wrap the attribute in `unsafe(...)`
+  |
+3 | #[unsafe(no_mangle)]
+  |   +++++++         +
