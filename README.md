@@ -271,8 +271,16 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch19/compile-fail` | Indexing a string, adding two `&str`s, `push_str` with a `String`, returning a slice of a local, a string as a `char` | `cargo test -p ch19-compile-fail` |
 | `ch19/exercises` | Exercise solutions | `cargo test -p ch19-exercises` |
 | `ch19/lab` | Lab 19: Lumen 0.10.0 with Unicode word boundaries, case folding and NFC, and a `--matching` regular-expression filter | `cd ch19/lab && cargo test` |
+| `ch20/files` | Whole files, `OpenOptions`, `BufReader`/`BufWriter`, error kinds | `cargo run -p ch20-files` |
+| `ch20/folders` | `Path` methods and a sorted recursive folder walk | `cargo run -p ch20-folders` |
+| `ch20/streams` | Functions over `BufRead`/`Write`, a counting writer, `read`, `io::copy`, standard error | `cargo run -p ch20-streams` |
+| `ch20/serialisation` | serde derives and attributes, JSON and TOML, error messages, `serde_json::Value` | `cargo run -p ch20-serialisation` |
+| `ch20/process` | Arguments, environment, exit codes, `Command` with captured output and a stdin pipe | `cargo run -p ch20-process` |
+| `ch20/compile-fail` | `?` in a `main` without `Result`, `Write` not in scope, a `Result` used as text, a `&Path` as `&str`, a non-serialisable field | `cargo test -p ch20-compile-fail` |
+| `ch20/exercises` | Exercise solutions | `cargo test -p ch20-exercises` |
+| `ch20/lab` | Lab 20: Lumen 0.11.0 searches folders, skips non-UTF-8 files in them, and saves and loads its index as JSON | `cd ch20/lab && cargo bench -p lumen-core --bench search` |
 
-`ch17/lab`, `ch18/lab` and `ch19/lab` are separate workspaces, like `ch11/lab`.
+`ch17/lab` to `ch20/lab` are separate workspaces, like `ch11/lab`.
 
 ## Licence
 
