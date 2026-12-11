@@ -1,0 +1,10 @@
+error: cannot define multiple global allocators
+ --> tests/ui/two_global_allocators.rs:8:1
+  |
+5 | static FIRST: System = System;
+  | ------------------------------ previous global allocator defined here
+6 |
+7 | #[global_allocator]
+  | ------------------- in this attribute macro expansion
+8 | static SECOND: System = System;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot define a new global allocator

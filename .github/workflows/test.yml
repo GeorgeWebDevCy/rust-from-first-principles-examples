@@ -27,7 +27,7 @@ jobs:
       - name: Lumen workspaces (ch11/lab onwards), formatting, lints, tests and docs
         shell: bash
         run: |
-          for lab in ch11/lab ch12/lab ch13/lab ch14/lab ch15/lab ch16/lab ch17/lab ch18/lab ch19/lab ch20/lab ch21/lab ch22/lab ch23/lab ch24/lab ch25/lab ch26/lab ch27/lab; do
+          for lab in ch11/lab ch12/lab ch13/lab ch14/lab ch15/lab ch16/lab ch17/lab ch18/lab ch19/lab ch20/lab ch21/lab ch22/lab ch23/lab ch24/lab ch25/lab ch26/lab ch27/lab ch28/lab; do
             echo "::group::$lab"
             (cd "$lab" && cargo fmt --all --check \
               && cargo clippy --workspace --all-targets -- -D warnings \
@@ -38,7 +38,7 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
   python:
-    # Lab 27's Python package: built with maturin into a virtual environment, then
+    # The labs' Python package: built with maturin into a virtual environment, then
     # tested with pytest. One system is enough to show the bindings work.
     runs-on: ubuntu-latest
     steps:
@@ -48,16 +48,20 @@ jobs:
           python-version: "3.13"
       - name: Install the pinned toolchain (rust-toolchain.toml)
         run: rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt
-      - name: Build and test lumen-py
-        working-directory: ch27/lab/lumen-py
+      - name: Build and test lumen-py (Lab 27 onwards)
+        shell: bash
         run: |
           python -m venv .venv
           . .venv/bin/activate
           pip install "maturin>=1.9.4,<2" pytest
-          cargo fmt --check
-          cargo clippy --all-targets -- -D warnings
-          maturin develop
-          pytest -q tests
+          for lab in ch27/lab ch28/lab; do
+            echo "::group::$lab/lumen-py"
+            (cd "$lab/lumen-py" && cargo fmt --check \
+              && cargo clippy --all-targets -- -D warnings \
+              && maturin develop \
+              && pytest -q tests) || exit 1
+            echo "::endgroup::"
+          done
   miri:
     # Miri checks the unsafe code in Chapter 26 for undefined behaviour. It needs
     # nightly Rust and is slow, so it runs only those tests, on one system.

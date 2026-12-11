@@ -1151,6 +1151,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "ch28-allocations"
+version = "0.1.0"
+
+[[package]]
+name = "ch28-compile-fail"
+version = "0.1.0"
+dependencies = [
+ "trybuild",
+]
+
+[[package]]
+name = "ch28-exercises"
+version = "0.1.0"
+
+[[package]]
+name = "ch28-layout"
+version = "0.1.0"
+
+[[package]]
+name = "ch28-speed"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+]
+
+[[package]]
 name = "chacha20"
 version = "0.10.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

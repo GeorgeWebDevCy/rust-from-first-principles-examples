@@ -330,8 +330,14 @@ commands from inside that folder: `cargo test`, `cargo doc --open`.
 | `ch27/compile-fail` | A non-`unsafe` extern block, a foreign call outside `unsafe`, `#[no_mangle]` without `unsafe`, a `String` and a `&str` passed to C | `cargo test -p ch27-compile-fail` |
 | `ch27/exercises` | Exercise solutions (`strlen`, `qsort`, a C min/max, exported functions and a handle) | `cargo test -p ch27-exercises` |
 | `ch27/lab` | Lab 27: Lumen 0.18.0 adds `lumen-py`, a Python package built with PyO3 and maturin, tested with pytest | `cd ch27/lab/lumen-py && maturin develop && pytest tests` (in a virtual environment) |
+| `ch28/allocations` | A counting global allocator, and fewer allocations by reserving, appending, borrowing, `Cow` and reusing a buffer | `cargo run -p ch28-allocations` |
+| `ch28/layout` | Padding and field order (`offset_of!`), niches, enum sizes, arrays of structs and structs of arrays | `cargo run -p ch28-layout` |
+| `ch28/speed` | Memory order, rows against columns, bounds checks and SIMD, with criterion benchmarks | `cargo bench -p ch28-speed` |
+| `ch28/compile-fail` | `GlobalAlloc` without `unsafe impl`, two global allocators, a vector moved in a loop | `cargo test -p ch28-compile-fail` |
+| `ch28/exercises` | Exercise solutions, with allocation counts checked by a per-thread counting allocator | `cargo test -p ch28-exercises` |
+| `ch28/lab` | Lab 28: Lumen 0.19.0 tokenizes in linear time, allocates per term instead of per word, uses FxHash, and records each change in `PERFORMANCE.md` | `cd ch28/lab && cargo bench -p lumen-core` |
 
-`ch17/lab` to `ch27/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` is a workspace of its own too, built by maturin, so the lab's `cargo test` doesn't need Python.
+`ch17/lab` to `ch28/lab` are separate workspaces, like `ch11/lab`. `ch27/lab/lumen-py` and `ch28/lab/lumen-py` are workspaces of their own too, built by maturin, so the lab's `cargo test` doesn't need Python.
 
 ## Licence
 

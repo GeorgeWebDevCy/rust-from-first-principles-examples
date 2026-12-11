@@ -1,0 +1,21 @@
+error[E0382]: use of moved value: `words`
+ --> tests/ui/moved_in_loop.rs:9:37
+  |
+7 |     let words = vec![String::from("fog"), String::from("harbour")];
+  |         ----- move occurs because `words` has type `Vec<String>`, which does not implement the `Copy` trait
+8 |     for _ in 0..3 {
+  |     ------------- inside of this loop
+9 |         println!("{}", total_length(words));
+  |                                     ^^^^^ value moved here, in previous iteration of loop
+  |
+note: consider changing this parameter type in function `total_length` to borrow instead if owning the value isn't necessary
+ --> tests/ui/moved_in_loop.rs:2:24
+  |
+2 | fn total_length(words: Vec<String>) -> usize {
+  |    ------------        ^^^^^^^^^^^ this parameter takes ownership of the value
+  |    |
+  |    in this function
+help: consider cloning the value if the performance cost is acceptable
+  |
+9 |         println!("{}", total_length(words.clone()));
+  |                                          ++++++++
